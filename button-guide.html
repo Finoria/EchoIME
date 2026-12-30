@@ -1,0 +1,179 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Echo 回声拼音 · 按钮与页面指南</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.8 "Microsoft YaHei UI",sans-serif;color:#183535;background:#f5f7f4;margin:0}header{background:#103d3b;color:white;padding:30px 5% 24px}header>div,main{max-width:1160px;margin:auto}small{letter-spacing:2px;color:#b8e5cf}h1{font-size:clamp(25px,4vw,36px);margin:4px 0 14px}a{color:#04685d;text-decoration:none}a:hover{text-decoration:underline}input,button,select{font:inherit;border:0;border-radius:9px;padding:9px 14px;min-width:0}form{display:flex;max-width:760px;gap:8px}input{flex:1}button{cursor:pointer;background:#c2ebd6;color:#143934}header p{display:flex;gap:7px;flex-wrap:wrap;margin:17px 0 0}header a{color:white;border:1px solid #58847d;padding:3px 11px;font-size:14px;border-radius:18px}main{display:grid;grid-template-columns:245px minmax(0,1fr);gap:32px;padding:24px 14px}aside{position:sticky;top:10px;align-self:start;max-height:96vh;overflow:auto}nav a{display:flex;align-items:center;padding:5px 7px;border-radius:7px;color:#3a5050;font-size:14px}nav a.active{background:#d6ede3;color:#004e42;font-weight:bold}nav b{font:13px Consolas;color:#217468;min-width:50px}section{margin:0 0 38px;scroll-margin-top:12px}h2{font-size:23px;margin:0}h2 em{font:17px Consolas;color:#147769;margin-right:13px}section p{margin:5px 0 16px;color:#476461}article{display:grid;grid-template-columns:32% auto;gap:15px;padding:17px 20px;border-bottom:1px solid #e1e9e6;background:white;scroll-margin-top:14px;overflow-wrap:anywhere}article:first-of-type{border-radius:14px 14px 0 0}article:last-of-type{border-radius:0 0 14px 14px}article a{font-weight:bold}article:target{box-shadow:inset 5px 0 #138879;background:#e6f6ef}.risk a{color:#a34022}.risk a:before{content:"留意范围";display:block;font-size:12px;font-weight:400}#info{font-size:14px;margin:0 0 14px;color:#50716a}select{display:none}footer{position:fixed;bottom:16px;right:17px}footer a{background:#153f3b;color:white;padding:8px 15px;border-radius:25px;font-size:14px}[hidden]{display:none!important}
+@media(max-width:800px){main,article{display:block}aside{background:#f5f7f4;top:0;padding:8px 0;z-index:1}select{display:block;width:100%}nav{display:none}section,article{scroll-margin-top:74px}article{padding:14px}article a{display:block;margin-bottom:5px}header{padding:22px 14px}h2{font-size:21px}}
+@media print{main,article{display:block}article{break-inside:avoid}aside,form,footer,header p{display:none}header{color:black}body{font-size:11pt}}
+</style>
+<header id="top"><div><small>ECHO　/　回声拼音　·　r167 离线使用指南</small><h1>这个按钮是做什么的？</h1>
+<form><input id="q" type="search" aria-label="查找按钮或用途" placeholder="搜按钮、现象或用途，例如：省电、记人名、无痕"><button type="reset">显示全部</button></form>
+<p><a href="#w1">第一次用</a><a href="#w16">候选翻页</a><a href="#w25">记住人名</a><a href="#w64">切换聊天对象</a><a href="#w45">导入剧本</a><a href="#w55">模拟角色</a><a href="#w90">省电</a><a href="#help">恢复续写</a><a href="#w106">绑定旧会话</a><a href="#w119">独立版</a></p></div></header>
+<main><aside><select aria-label="跳到页面"><option value="">选择页面或窗口…</option><option value="#p0">先看这里　找到你正在用的窗口</option><option value="#p1">总控　顶部、浮窗与退出</option><option value="#p2">键盘　光标旁的候选窗</option><option value="#p3">01　输入预览</option><option value="#p4">02　项目记忆</option><option value="#p5">02+　记忆组合、转入与备份</option><option value="#p6">03　导入文档</option><option value="#p7">03+　对白模拟</option><option value="#p8">04　对话对象</option><option value="#p9">04+　导入历史记录</option><option value="#p10">05　学习与训练</option><option value="#p11">05+　我的表达风格与风格包</option><option value="#p12">06　外观与输入</option><option value="#p13">07　输入统计</option><option value="#p14">08　隐私与排除</option><option value="#p15">09　会话绑定</option><option value="#p16">旧版　试打与补全、个人记忆</option><option value="#p17">独立　独立引擎试用</option></select><nav><a href="#p0"><b>先看这里</b>找到你正在用的窗口</a><a href="#p1"><b>总控</b>顶部、浮窗与退出</a><a href="#p2"><b>键盘</b>光标旁的候选窗</a><a href="#p3"><b>01</b>输入预览</a><a href="#p4"><b>02</b>项目记忆</a><a href="#p5"><b>02+</b>记忆组合、转入与备份</a><a href="#p6"><b>03</b>导入文档</a><a href="#p7"><b>03+</b>对白模拟</a><a href="#p8"><b>04</b>对话对象</a><a href="#p9"><b>04+</b>导入历史记录</a><a href="#p10"><b>05</b>学习与训练</a><a href="#p11"><b>05+</b>我的表达风格与风格包</a><a href="#p12"><b>06</b>外观与输入</a><a href="#p13"><b>07</b>输入统计</a><a href="#p14"><b>08</b>隐私与排除</a><a href="#p15"><b>09</b>会话绑定</a><a href="#p16"><b>旧版</b>试打与补全、个人记忆</a><a href="#p17"><b>独立</b>独立引擎试用</a></nav></aside>
+<div><div id="info" role="status"></div><section id="help"><h2>续写突然不见了？</h2><p>先检查 <a href="#w101">无痕与排除</a>，再看 <a href="#w90">AI 总开关</a>、<a href="#w92">选词后继续预测</a> 和 <a href="#w108">会话暂停</a>。只有某个词找不到时，再查 <a href="#w34">记忆组合</a>。控制中心按 Ctrl + 1～9 可直接切换对应页面。</p></section>
+<section id="p0"><h2><em>先看这里</em>找到你正在用的窗口</h2><p>如果只想打字，不用把每个开关都打开。先认清窗口，再按目的查按钮。</p><article id="w1" class=""><a href="#w1">Echo 回声拼音</a><div>桌面日用入口。打开控制中心，点「全部功能」或按 Ctrl+1，核对左下角「r167 · 日用 · 双模型」。服务就绪后可在其他软件里使用 Echo，最小化仍然运行。</div></article>
+<article id="ui17"><a href="#ui17">回退到 r160</a><div>工作区 outputs 目录保留「Echo 回声拼音（r160 回退）」快捷方式。先切换输入法、正常退出当前服务，再开这个入口。回退只更换程序，不会撤销词库和设置变化。桌面「旧界面回退」仍通向更早的 r142。</div></article>
+<article id="ui6"><a href="#ui6">Echo 回声拼音（旧界面回退）</a><div>保留旧版九页界面和原双模型。先切到其他输入法，退出当前 Echo，再运行此入口。新旧版共用一份个人词库和设置。要换回新版，同样先退出旧版，再打开「Echo 回声拼音」。</div></article>
+<article id="w2" class=""><a href="#w2">Echo 回声拼音（单模型回退）</a><div>打开旧界面，只用言泉排序和续写。双模型出现问题时再用。先退出当前 Echo，两个入口不要同时开。</div></article>
+<article id="w3" class=""><a href="#w3">Echo 功能预览</a><div>更早的单模型临时预览，保留作对照。验收 r167 请打开「Echo 新界面试打」。</div></article>
+<article id="ui1"><a href="#ui1">Echo 新界面试打</a><div>临时验收入口。点「全部功能」或按 Ctrl+1，左下角显示「r167 · 试打 · 双模型」，右下角是「关闭预览」。和日用版来自同一程序包，使用单独的临时词库。退出后清空，不改变其他软件的输入。请用此入口完成验收页的试打组。</div></article>
+<article id="ui2"><a href="#ui2">任务首页 / 全部功能</a><div>点「记住一个词」进入项目记忆，点「记住称呼」管理对话对象。「导入文档」可处理文档和角色对白，「自动切换」打开会话绑定。点「全部功能」回到九页侧栏。Ctrl + 0 返回首页，Ctrl + 1～9 直达对应页面。</div></article>
+<article id="ui3"><a href="#ui3">实测 wojt / 重置示例</a><div>点「实测 wojt」按当前词库和设置重新排候选。点「重置示例」回到固定练习，按三次 Tab 可依次接上「我今天」「早上」「去了一趟公司」。两个操作都会重置试打框。</div></article>
+<article id="ui8"><a href="#ui8">常用说法 / Ctrl+Enter（双模型试打框）</a><div>日用控制中心和「Echo 新界面试打」均可在 Ctrl+1 找到「常用说法」。勾选「本次试打启用」，点三次「谢谢您」，再点 xiexie。Ctrl+Enter 或点击绿色建议可写入「谢谢您」，Tab 保留原补全。只在这个试打框内生效，其他软件不接管 Ctrl+Enter。关闭面板仍能练习，关闭主开关或退出会清空。</div></article>
+<article id="ui9"><a href="#ui9">已学 / 推测 / 清空当前范围（试打框）</a><div>再选三次「感谢您」，试打 mafan，会出现「推测 · 麻烦您了」。同一行改选一次，旧推荐就暂停。点击「偏好与依据」下的结果可查看依据。共 63 种内置说法，项目和对象分开。接受绿色建议或模型续写不会重复计数。「清空当前范围」只清当前手选范围的偏好和忽略状态。取消勾选「本次试打启用」、开启无痕、关闭本地 AI 或退出试打都会清空所有范围。关掉小面板仍可继续练习。系统输入保持原样。</div></article>
+<article id="ui10"><a href="#ui10">句式练习 / 我先、帮我、你先、我再（试打框）</a><div>在「常用说法」勾选「本次试打启用」。切到「我先…」，各点三次「我先看看」「我先问问」，再点 woxiancha，绿色建议会推测「我先查查」。也能从空白框分开选「我先」「看」「看」，每段都要自己打拼音并选词。再到「帮我…」各选三次「帮我看一下」「帮我问一下」，试试 bangwocha。不同开头分开学习，同一个动词可以有不同的说法。右侧的试打按钮会清空原来的预览文字。</div></article>
+<article id="ui11"><a href="#ui11">句式简拼 / 混拼 / wxc（试打框）</a><div>在四个句式分组的下方勾选「句式简拼」，本次试打的四组句式一起生效。上面的练习做完后，输入 wxc、woxc 或 woxiancha，按 Ctrl+Enter 采用「我先查查」。即使开头没进候选，绿色建议也可以单独出现。空格、数字键和 Tab 照常。同一简拼可能对应多个词，建议可能不是本意，不需要时取消勾选即可保留现有偏好。默认关闭，不影响「日常表达」。</div></article>
+<article id="ui12"><a href="#ui12">偏好与依据 / 忽略 / 恢复（试打框）</a><div>点击一行的「已学」查看最近的选择和分数，点「推测」查看参考了哪几行。某一行不想再提示时点「忽略」，会清掉该行已有分数，暂停该行学习、建议和对其他行的影响。「恢复」从空白开始，允许再次参考同组偏好。只影响当前项目及所选对象。</div></article>
+<article id="ui13"><a href="#ui13">新动词 / 选词后试补新动词（试打框）</a><div>进入「常用说法」并勾选「本次试打启用」。在「我先…」各点三次「我先看看」「我先问问」。切到「新动词」，勾选「选词后试补新动词」。点「试打 · 我先研究」，再按空格选中「我先研究」。本机测试中，Ctrl+Enter 补成「我先研究研究」，Tab 补成「我先研究一下」。点击试打会清空预览文字。试补默认关闭，只在临时预览中生效。</div></article>
+<article id="ui14"><a href="#ui14">去练习 / 需先练习 / 没有绿色试补</a><div>每个开头单独练习。点「去练习」，让同组至少两行学会相同用法。没有分歧后回「新动词」试打。若按钮仍不可用，检查「外观与输入」里的「选词后继续预测」。先选中开头和动词，才有机会看到绿色试补。末尾没有匹配、把握不足、与 Tab 第一段相同或当前记忆暂停时会省略提示。只根据已经学会的内置说法推测。新动词与试补结果不会记入偏好。</div></article>
+<article id="ui15"><a href="#ui15">换个开头 / 换个开头也试补（试打框）</a><div>在「常用说法」勾选「本次试打启用」，打开「换个开头」并勾选「换个开头也试补」。在「自己做」各点三次「我先看看」「我再问问」，点「试打 · 我来查」，按空格选中「我来查」，再按 Ctrl+Enter 得到「我来查查」。也能试「我也想」「我打算」等开头加一两个字的动词。只在普通选词后试补，不用开启「新动词」。点击试打会清空原来的预览文字。</div></article>
+<article id="ui16"><a href="#ui16">自己做 / 请对方做 / 查看依据</a><div>两个场景分别判断。让自己用叠词，请对方时用「一下」，可在右边各点三次「你先看一下」「帮我问一下」，试打「请你查」，空格后按 Ctrl+Enter 补成「请你查一下」。点「查看依据」可查练过哪些说法。两个开头、至少两个不同动词都要有一致的偏好。改口或有分歧就暂停。某行已忽略时，到该开头的练习页点「恢复」，原来的分数不会回来。普通 Tab 首段已经相同或把握不足时没有额外提示。新开头和接受的试补都不计分。</div></article>
+<article id="ui4"><a href="#ui4">检查续写设置</a><div>按顺序查看全局无痕、软件排除、会话暂停、本地 AI 和选词后预测。首页可直接恢复 AI 或选词后的建议。涉及隐私或暂停时，先去对应页面核对。</div></article>
+<article id="ui5"><a href="#ui5">手选项目 / 手选对象</a><div>试打使用手选范围。新版接入服务时，自动会话优先于软件绑定，软件绑定优先于手选。实际识别结果显示在绿色区域和浮窗下行。独立预览不识别其他软件。</div></article>
+<article id="w4" class=""><a href="#w4">Echo 回声拼音（独立引擎试用）</a><div>看到「项目词库」「退出试用」就是这一版。它不依赖言泉，词库与日用版分开，直接看指南末尾的独立版。</div></article>
+<article id="w5" class=""><a href="#w5">试打与补全 / 个人记忆</a><div>只有这两个页签的是旧试打窗口，用于做改写练习和高级管理。与九页控制中心不同。</div></article>
+<article id="w6" class=""><a href="#w6">Echo 功能验收.html</a><div>先做 8 项快测，主线共 66 项，15 项选测，另有 2 项专用于 0.9.2 环境。评分保存在当前浏览器，备注可选本地保存。反馈汇总可复制、导出 TXT、下载或读回 JSON 备份。不会上传。</div></article></section>
+<section id="p1"><h2><em>总控</em>顶部、浮窗与退出</h2><p>项目管“在做什么”，对话对象管“跟谁聊”，说话角色管“替谁写台词”。写小说时可以选项目「夏天」，对象保持「未选择」，角色选「林知夏」。</p><article id="w7" class=""><a href="#w7">项目 / ＋ 新建</a><div>选择已有项目或建一个新的记忆空间。换项目会清掉当前手选对象和角色，并取消未提交的文档预览。先处理好手头的预览。</div></article>
+<article id="w8" class=""><a href="#w8">对话对象 / 管理</a><div>下拉框选择聊天对象。「管理」跳到第 4 页，可以新建对象。选「未选择」返回项目通用记忆。</div></article>
+<article id="w9" class=""><a href="#w9">置顶浮窗 / 展开 / 收起</a><div>日用版在任务首页右上角开关浮窗，按住紫色图标拖动。单击图标打开控制中心，展开后可管理项目词、对象词、会话和隐私，× 只隐藏浮窗。旧版在左下角开关浮窗，拖蓝色图标移动。</div></article>
+<article id="w10" class=""><a href="#w10">自动 / 手动</a><div>显示当前模式，点一下切换。自动时看浮窗里的实际识别结果，顶部下拉框仍保留手动选择。手动模式下软件绑定仍可能优先。</div></article>
+<article id="w11" class=""><a href="#w11">待建档 / 已暂停 / 项目通用</a><div>待建档表示还未在新会话开始输入。已暂停表示该会话暂时只用基础拼音。项目通用表示没有调用具体对象。</div></article>
+<article id="w12" class=""><a href="#w12">无痕 / 无痕中</a><div>浮窗上的全局隐私开关。「无痕中」说明已经开启，影响所有软件。想只暂停一段聊天，请用第 9 页的「暂停 / 恢复」。</div></article>
+<article id="w13" class=""><a href="#w13">最小化 / 退出服务</a><div>关闭模型或退出 Echo 前先看这里。最小化后仍能打字。要停掉 Echo，先切换到其他输入法，再点「退出服务」或主窗口 × 并确认。独立的 Ollama 不会随之退出。</div></article></section>
+<section id="p2"><h2><em>键盘</em>光标旁的候选窗</h2><p>候选是“刚打的拼音对应什么”，续写是“后面还可以接什么”。候选窗跟着光标走，与置顶浮窗分开。</p><article id="w14" class=""><a href="#w14">Win + 空格 / 单按 Shift</a><div>前者切换 Windows 输入法，选「Echo 回声拼音」。后者在当前 Echo 输入实例中切换中英文。</div></article>
+<article id="w15" class=""><a href="#w15">空格 / 1～6 / 鼠标单击</a><div>有候选时，空格选本页第一个，数字键按序号选，鼠标也可直接点。数字不代表概率。</div></article>
+<article id="w16" class=""><a href="#w16">← → / - = / Page Up、Page Down</a><div>拼音尚未上屏时翻到上页或下页。也可以点页码两侧的箭头，或把鼠标放在候选窗上滚动。</div></article>
+<article id="w17" class=""><a href="#w17">Tab / 点击分段</a><div>有分段建议时，按一次接一段，想停就停。例如「我今天｜早上｜去了一趟公司」可接到「我今天早上」再自己写。翻到非首页时 Tab 先选本页首项。</div></article>
+<article id="w18" class=""><a href="#w18">Esc / 退格 / Enter</a><div>Esc 取消当前拼音或收起续写，退格逐个删拼音，Enter 原样打出拼音字母。已经上屏的字不会因收起建议而消失。</div></article></section>
+<section id="p3"><h2><em>01</em>输入预览</h2><p>Ctrl+1 · 先用这里熟悉拼音、选词和续写。页面里的试打结果不会自动发到聊天窗口。</p><article id="w19" class=""><a href="#w19">重置示例</a><div>回到预设的 wojt 练习。示例里的固定顺序用于演示按键，不代表模型实际排序。</div></article>
+<article id="w20" class=""><a href="#w20">清空试打</a><div>清掉练习内容，退出固定示例。想测试自己记的词，点这里后重新输入拼音。不会清空词库。</div></article>
+<article id="w21" class=""><a href="#w21">查看来源 / 收起来源</a><div>展开或隐藏解释表。输入新的拼音后看「匹配来源与评分」，可分辨基础词库、项目、对象、文档或角色等来源。</div></article>
+<article id="w22" class=""><a href="#w22">初排 → 当前</a><div>例如 4 → 1 表示从第 4 名升到第 1 名。单个数字表示未变，「新增」表示后来进入候选池。不是命中率，也不能只靠标签判断升降原因。</div></article>
+<article id="w23" class=""><a href="#w23">常用操作</a><div>下方入口是到项目记忆、导入文档、对话对象的捷径。点入口本身不会修改词库。</div></article></section>
+<section id="p4"><h2><em>02</em>项目记忆</h2><p>Ctrl+2 · 想让整个项目都记得一个名字，用这里。记人名的例子：词语填「林知夏」，拼音填 linzhixia，点「添加并固定」，再去输入预览试 lzx。</p><article id="w24" class=""><a href="#w24">词语 / 拼音</a><div>填写要记住的汉字和对应全拼。遇到多音字，请按你实际想打的读音填写。先确认顶部项目。</div></article>
+<article id="w25" class=""><a href="#w25">添加词条 / 添加并固定</a><div>前者加入普通词，后者另加固定标记，让长期需要的词保留下来。固定不保证每次都排第一。</div></article>
+<article id="w26" class=""><a href="#w26">试打 / 双击词条</a><div>带着这条记录的拼音去看实际候选，检查读音和排序。先在列表里选中词。</div></article>
+<article id="w27" class=""><a href="#w27">固定 / 取消</a><div>切换选中词的固定状态。「取消」在这里指取消固定，词仍在列表中。</div></article>
+<article id="w28" class=""><a href="#w28">提高权重 / 降低权重</a><div>微调这个词的推荐倾向。还想偶尔用它就降低权重，不必删除。</div></article>
+<article id="w29" class=""><a href="#w29">来源明细 / 撤销选中来源</a><div>查看同一词和拼音分别从哪里学来。只撤销误记的那一项，其他来源还能推荐它。文档词和转入词要回原入口管理。</div></article>
+<article id="w30" class="risk"><a href="#w30">忘掉</a><div>移除选中范围的记录，不是永久屏蔽这个词。基础词库、文档或其他来源仍可能提供它。</div></article>
+<article id="w31" class=""><a href="#w31">记忆组合</a><div>决定哪些记忆参与输入。只是想暂时停用某类记忆，请取消对应勾选后保存，别点清空。</div></article>
+<article id="w32" class=""><a href="#w32">项目间选词</a><div>把其他项目选中的通用词带到当前项目。先在顶部选好接收方。详见下一节。</div></article>
+<article id="w33" class=""><a href="#w33">备份与高级管理</a><div>日用版的备份、恢复和旧试打窗口入口。临时预览不能用来读写个人备份。</div></article></section>
+<section id="p5"><h2><em>02+</em>记忆组合、转入与备份</h2><p>入口在「项目记忆」。最容易犯的错是把暂停使用、删除记录和覆盖恢复当成同一件事。</p><article id="w34" class=""><a href="#w34">项目知识 / 对象词库 / 角色风格</a><div>分别控制项目通用词、当前聊天对象专属词、说话角色的口癖与续写。关闭调用不会自动关闭第 5 页的学习。</div></article>
+<article id="w35" class=""><a href="#w35">个人常用词偏好 / 保存组合</a><div>共享开关与会话绑定页同步，跨范围使用常用词偏好。点保存组合应用设置，并不会合并所有词库。</div></article>
+<article id="w36" class="risk"><a href="#w36">清空范围 / 清空</a><div>下拉框选择删除目标，不会切换正在聊天的人。确认清空会直接生效，不需要再点保存组合。清空共享偏好会影响所有项目。</div></article>
+<article id="w37" class="risk"><a href="#w37">删除整个项目</a><div>仅非默认项目可用。核对名称和影响范围后再确认。相关对象、文档记忆、历史导入、学习和绑定等会一起移除。原文档不会删除。</div></article>
+<article id="w38" class=""><a href="#w38">选词转入 / 来源项目</a><div>从来源项目筛选词语或拼音，选择需要的词。对象私有词、角色口癖和从其他项目转进来的词不在可选范围里。</div></article>
+<article id="w39" class=""><a href="#w39">继承 / 合并 / 确认选词…</a><div>继承像引用，源词删除或到期会失效。合并保留独立副本。核对接收项目、模式和选词后确认。只想临时沿用，选继承。</div></article>
+<article id="w40" class=""><a href="#w40">已接收与撤销 / 撤销选中批次</a><div>从接收方撤回一批转入记录。不会删除来源项目的原词。其他来源的同名词仍可能出现。</div></article>
+<article id="w41" class=""><a href="#w41">备份到新文件</a><div>导出所有项目的明文 JSON，含词条、对象、文档索引、反馈和软件绑定。个人模型、表达风格、会话绑定、暂停和隐私设置不在其中。不要发到 GitHub。</div></article>
+<article id="w42" class=""><a href="#w42">合并导入</a><div>把备份内容并入当前词库。要保留本机现有内容时优先考虑这一项，先另存一份当前备份。</div></article>
+<article id="w43" class="risk"><a href="#w43">覆盖恢复</a><div>用备份替换恢复范围内的数据。仅在想回到备份状态时使用。先看备份日期和确认框内的影响范围。</div></article>
+<article id="w44" class=""><a href="#w44">打开原试打窗口管理记录</a><div>进入旧版「试打与补全 / 个人记忆」，可做纠错练习。请重新确认旧窗口内的项目。</div></article></section>
+<section id="p6"><h2><em>03</em>导入文档</h2><p>Ctrl+3 · 从作品或资料里提取人名、术语与口癖。第一次建议点「示例剧本」看看，最后点「取消预览」。</p><article id="w45" class=""><a href="#w45">选文档 / 选文件夹</a><div>选择 TXT、Markdown 或 DOCX 资料，先看提取预览。批量选择时核对文件清单，避免把无关内容引入当前项目。</div></article>
+<article id="w46" class=""><a href="#w46">示例剧本 / 历史记录</a><div>前者加载示例供练习。后者是聊天记录导入窗口，并非最近打开过的文档列表。</div></article>
+<article id="w47" class=""><a href="#w47">试打选中词 / 预览排除词</a><div>选中一行查看候选效果，或从本次预览剔除不需要的词。更新旧文档时留意将移除的旧词。</div></article>
+<article id="w48" class=""><a href="#w48">重新分析所选文档 / 跳过所选文档</a><div>文件内容变了就重新分析。只想更新其他文件就跳过这一份，不会撤销这份文件原有的导入。</div></article>
+<article id="w49" class=""><a href="#w49">确认更新 / 取消预览</a><div>确认才把本批结果写入当前项目。更新同一文档前看清新增和移除项。取消只放弃未保存的预览。</div></article>
+<article id="w50" class=""><a href="#w50">全局共享 / 取消</a><div>控制符合条件的通用词能否在其他项目出现。仅希望两个项目使用时，优先用「项目间选词」。</div></article>
+<article id="w51" class=""><a href="#w51">按文档定位项目</a><div>按已登记的文档查找对应项目，适合忘记资料放在哪个项目时使用。</div></article>
+<article id="w52" class="risk"><a href="#w52">移除文档</a><div>撤掉该文档对词库的贡献，不删除磁盘上的原文件。其他来源提供的同名词仍可能存在。</div></article>
+<article id="w53" class=""><a href="#w53">说话角色 / 文档口癖</a><div>选择正在替谁写台词，也可选自动识别。口癖来自文档中的重复表达。想让模型面对新情境写新句子，请点「对白模拟」。</div></article>
+<article id="w54" class=""><a href="#w54">对白模拟</a><div>打开独立的对白分析和试写窗口。日常记人名无需进入这里。</div></article></section>
+<section id="p7"><h2><em>03+</em>对白模拟</h2><p>导入文档 → 对白模拟。先用虚构对白试一轮。校对不需要模型，分析与生成需要本机 Ollama 已启动且装有 qwen3.5-9b:latest。Echo 不会自动下载或启动它。</p><article id="w55" class=""><a href="#w55">载入虚构示例 / 选择文档…</a><div>载入练习文本或自己的剧本。也可以逐行粘贴「角色名：台词」。这里的分析材料不会自动加入项目词库。</div></article>
+<article id="w56" class=""><a href="#w56">识别说话人 →</a><div>把台词按人物分组。双击查看全文，Ctrl 多选或 Shift 连选。未归属的台词不会用于分析。</div></article>
+<article id="w57" class=""><a href="#w57">改归属 / 合并别名 / 排除选中行</a><div>把说错人的台词重新分配，将「阿夏」与「林知夏」归为一人，或排除舞台说明。只改本次分析材料。</div></article>
+<article id="w58" class=""><a href="#w58">只分析选中角色 / 分析全部</a><div>选中目标人物的一行，就能分析该人物校对后的多句台词。最多 6 人，每人至少 3 句不同的台词。分析后可以改摘要。新版试打中，无痕或关闭本地 AI 会暂停模型分析和试写，仍可整理文本、盲评内置例句。</div></article>
+<article id="w59" class=""><a href="#w59">还原摘要 / 载入上一版</a><div>前者放弃对当前摘要的编辑。后者在本次还有上一版时恢复旧设定，仍需重新试写并启用。</div></article>
+<article id="w60" class=""><a href="#w60">新场景 / 台词开头</a><div>例如场景写「朋友冒雨来还伞」，开头写「你怎么」。相同开头方便比较不同角色会怎样继续。</div></article>
+<article id="w61" class=""><a href="#w61">对照试写 / 匿名试写 / 揭晓身份</a><div>对照显示普通和角色结果。匿名会打乱顺序。选中更喜欢的一句，再点「揭晓身份」。试写不会直接发消息，也不会自动启用。</div></article>
+<article id="ui7"><a href="#ui7">离线盲评 8 句 / 逐句盲评</a><div>从日用版或「Echo 新界面试打」进入「导入文档 → 对白模拟 → 离线盲评 8 句」。用两位虚构人物的旧试写判断说话人，分别选「直接用」「改改再用」或「不用」。不启动模型。要评自己的新场景，在本机分析后点「匿名试写 → 逐句盲评」。评分关闭即清空，不启用角色。</div></article>
+<article id="w62" class=""><a href="#w62">启用本次 Tab 续写</a><div>先退出对象对话，打开 AI 与记忆组合里的角色风格。试写后选手动人物或按「角色名：」识别。只在本次、当前项目通用范围提供角色续写，不改变正常选字。</div></article>
+<article id="w63" class=""><a href="#w63">停用并清除本次角色</a><div>结束模拟并清除临时角色。只关试写窗口不等于停用。切换项目、对象、无痕或退出服务也会清除本次模拟。</div></article></section>
+<section id="p8"><h2><em>04</em>对话对象</h2><p>Ctrl+4 · 给某个人单独记昵称。比如项目是「日常」，对象是「小林」。想给剧本角色写台词则去第 3 页。</p><article id="w64" class=""><a href="#w64">＋ 新建对象</a><div>在当前项目下建一个人，确认顶部选的是这个人，再添加词条。同名对象可能属于不同项目。</div></article>
+<article id="w65" class=""><a href="#w65">添加词条 / 添加并固定</a><div>这里添加的是这个人的专属词。试打、固定、调整权重和来源明细与第 2 页相同，区别在生效范围。</div></article>
+<article id="w66" class=""><a href="#w66">退出对话</a><div>回到「未选择」，保留对象和词条。自动绑定可能在回到外部软件后重新选中对象，需要时改手动。</div></article>
+<article id="w67" class=""><a href="#w67">导入历史</a><div>与第 3 页「历史记录」打开同一个导入工具。确认窗口里的目标项目和对象，再挑文件。</div></article>
+<article id="w68" class="risk"><a href="#w68">删除对象</a><div>移除当前对象及关联的私有记录、风格和会话绑定，保留项目通用词。只想换人请用顶部下拉框。</div></article></section>
+<section id="p9"><h2><em>04+</em>导入历史记录</h2><p>想记“我用过哪些词”走这里。想学“我通常怎么说话”走第 5 页的「我的表达风格」。两处都由你选文件。</p><article id="w69" class=""><a href="#w69">选 Agent 会话 / 选 QQ 记录</a><div>选择导出的 ChatGPT JSON、Codex JSONL 或支持的 QQ 文件。QQ 需要本人号码帮助识别发言。只选你愿意分析的文件，先去掉转发与引用。</div></article>
+<article id="w70" class=""><a href="#w70">排除选中词 / 从本批排除文件</a><div>预览中跳过某个词或整份文件。已有来源若显示「移除」，想保留它全部旧词就从这批排除整个文件。</div></article>
+<article id="w71" class=""><a href="#w71">确认整批导入 / 取消预览</a><div>确认会处理本批剩下的所有文件，不只左边当前选中的一份。取消放弃这次预览。</div></article>
+<article id="w72" class=""><a href="#w72">移除所选来源</a><div>没有待处理预览时可用，撤销该来源带来的记忆，不会删掉原聊天文件。</div></article></section>
+<section id="p10"><h2><em>05</em>学习与训练</h2><p>Ctrl+5 · 想记人名，先开自动记词就够了。想让同音字更贴合当前句子，开光标前后文。个人训练可以先关着。</p><article id="w73" class=""><a href="#w73">使用光标前后文</a><div>在支持的输入框读取本行光标前最多 64、后最多 12 个 UTF-16 单元，用于本地预测。开关会记住。输入敏感内容前可关闭。</div></article>
+<article id="w74" class=""><a href="#w74">自动记住姓名和专有词</a><div>开启后，反复逐字用全拼选出一个名字，Echo 会尝试把字和读音连起来，供简拼和混拼召回。开关会记住，词和拼音可能明文保存。急需生效用手动添加。</div></article>
+<article id="w75" class=""><a href="#w75">本次运行训练个人排序模型</a><div>只在本次允许运行训练。每个范围积累至少 32 条样本后空闲时尝试调整候选次序。日用版拼音和选词摘要可保留至多 30 天，退出不会自动抹掉已存数据。</div></article>
+<article id="w76" class=""><a href="#w76">使用试打窗口的反馈</a><div>本次允许使用试打中的同音纠正和补全反馈。不会观察其他软件中如何改写句子。自适应策略需要它。</div></article>
+<article id="w77" class=""><a href="#w77">回退上一版</a><div>有上一版个人排序模型时恢复它。不会退回旧版 Echo 程序，也不负责撤销导入文档。</div></article>
+<article id="w78" class="risk"><a href="#w78">清除学习数据</a><div>删除确认框所示范围的训练样本、个人模型、常用偏好和自动组词。手动词条与改写反馈另管。</div></article>
+<article id="w79" class=""><a href="#w79">管理改写反馈</a><div>筛选近 30 天试打反馈。刷新重新读取，全选当前列表只选筛选后的行。先看撤销后策略预估，再决定是否「撤销选中反馈」。不能靠这个按钮撤回已发出的文字。</div></article>
+<article id="w80" class=""><a href="#w80">打开试打窗口 / 载入虚构示例</a><div>正式服务可转到试打工具。临时预览可载入假记录练习撤销，关闭后清空。两个入口因运行模式不同可能只出现一个。</div></article>
+<article id="w81" class=""><a href="#w81">我的表达风格</a><div>分析本人用语与句尾习惯，或导入一个统计风格包。与训练同音词排序分开。</div></article></section>
+<section id="p11"><h2><em>05+</em>我的表达风格与风格包</h2><p>学习与训练 → 我的表达风格。先看顶部项目和对象。项目通用风格不会自动套给每个对象。</p><article id="w82" class=""><a href="#w82">查看示例 / 选 Agent 会话 / 选 QQ 记录</a><div>示例可预览不可保存。真实文件需至少 3 行可用中文。分析内置常见开头、简短回应、语气词和句尾标点。勾选想用于补全的类别。</div></article>
+<article id="w83" class=""><a href="#w83">应用到当前范围 / 取消预览</a><div>应用会覆盖该范围的风格，保留统计和开关。只有勾选项目影响补全。取消则丢弃待应用的预览。</div></article>
+<article id="w84" class=""><a href="#w84">暂停使用 / 恢复使用 / 清除风格</a><div>暂停保留结果，恢复后继续使用。清除会删除保存的风格。只是想比较效果，请先暂停。</div></article>
+<article id="w85" class=""><a href="#w85">风格包与角色</a><div>打开预设与混合工具。这里调表达习惯，不会理解剧情。要模拟一个角色在新场景的对白，用第 3 页。</div></article>
+<article id="w86" class=""><a href="#w86">导入预览 / 导出当前风格</a><div>导入本地风格 JSON 先看效果。导出是明文统计和开关，含未勾选类目的统计，不含原文、词库、对象身份或历史版本。</div></article>
+<article id="w87" class=""><a href="#w87">将所选风格设为基础 / 应用当前比例</a><div>选一个基础风格，再选另一个调比例。先看示例，点应用才保存。比例 100% 表示完全使用所选角色的统计风格。</div></article>
+<article id="w88" class=""><a href="#w88">恢复选中版本</a><div>选中历史记录恢复这一版风格，仅涉及当前范围的表达风格。</div></article></section>
+<section id="p12"><h2><em>06</em>外观与输入</h2><p>Ctrl+6 · 日常建议先选「均衡」。如果经常被续写打扰，先关「选词后继续预测」，不必关掉全部 AI。</p><article id="w89" class=""><a href="#w89">配色 / 字体 / 字号 / 恢复默认外观</a><div>调整显示样式。恢复默认外观用于重置显示，不会删除记忆。</div></article>
+<article id="w90" class=""><a href="#w90">启用本地 AI 排序与补全</a><div>关闭后释放输入法排序和补全模型，仍能打基础拼音。只想省电又不想退出中文输入，可以用这个开关。不会关闭外部 Ollama。</div></article>
+<article id="w91" class=""><a href="#w91">补全策略</a><div>精简偏向少提示，均衡适合日常，积极更愿意提供建议。自适应使用已授权的试打反馈，未授权或样本不足时回到均衡。</div></article>
+<article id="w92" class=""><a href="#w92">选词后继续预测</a><div>开启后，空格、数字或鼠标选词仍可看到下一段。关闭后仍能在选词前用 Tab。r167 中，首选先出现、续写还在计算时，可以先按一次 Tab 接受首选，等续写出现再按一次。换词、换对象或关闭续写后，原建议作废。</div></article>
+<article id="w93" class=""><a href="#w93">言泉模型 / 模型加载</a><div>按需加载在第一次需要时加载。启动预热只提前准备言泉。空闲释放在约两分钟不用后卸载言泉。r167 日用版和临时试打均可选「双模型预热」。等左下角显示「双模型已就绪」再试快速连打。会提前占用更多内存。日用版保留设置，临时试打退出后清空。以上选项均不会启动 Qwen。</div></article>
+<article id="w94" class=""><a href="#w94">软件绑定 / 关联当前项目 / 解除</a><div>先在顶部选项目，填程序名如 notepad.exe，再关联。以后在该软件中优先用这个项目。解除只取消规则，不删项目。</div></article>
+<article id="w95" class=""><a href="#w95">管理全部绑定 / 改绑到当前项目 / 解除绑定</a><div>查找程序，选中一行后改到顶部项目或取消关联。需要区分同一软件里的不同聊天时请用第 9 页。</div></article></section>
+<section id="p13"><h2><em>07</em>输入统计</h2><p>Ctrl+7 · 看自己是否常选第一项、有没有用上续写。这里只保留数字，不提供打字历史回放。</p><article id="w96" class=""><a href="#w96">今天 / 近 7 天 / 近 30 天</a><div>切换按本地日期汇总的区间。无痕和排除软件里的输入不计入。</div></article>
+<article id="w97" class=""><a href="#w97">启用本地统计</a><div>控制后续计数。关闭统计和清除以前的数字是两个操作。</div></article>
+<article id="w98" class=""><a href="#w98">输入汉字 / 首选率 / 选词次数</a><div>分别看输入量、选中第一候选的比例与选词操作次数。一次选多个字仍可能只算一次选词。</div></article>
+<article id="w99" class=""><a href="#w99">续写采纳率 / 采纳和展示 / 估算节省按键</a><div>看建议展示后有多少被采用。节省按键是估计值，不能直接换算成打字速度。</div></article>
+<article id="w100" class="risk"><a href="#w100">清空统计</a><div>清除全部日期的统计，即使现在只看「今天」。保留词库和学习数据。</div></article></section>
+<section id="p14"><h2><em>08</em>隐私与排除</h2><p>Ctrl+8 · 临时处理敏感内容用全局无痕。某款软件始终不希望学习，就把它加到排除列表。</p><article id="w101" class=""><a href="#w101">无痕模式</a><div>日用版会记住开关。所有软件仅用基础拼音，暂停前后文、个人记忆、续写、学习、统计和自动识别。原有数据仍在。这里只控制 Echo。</div></article>
+<article id="w102" class=""><a href="#w102">选择 .exe 文件 / 添加</a><div>选程序文件或填写进程名，核对后添加。按同名进程匹配，例如添加 chrome.exe 会影响整个 Chrome，不只当前网站。</div></article>
+<article id="w103" class=""><a href="#w103">移除选中项</a><div>选中一条排除规则并移除。后续输入重新按其他设置运行。如果全局无痕还开着，仍然只有基础拼音。</div></article></section>
+<section id="p15"><h2><em>09</em>会话绑定</h2><p>Ctrl+9 · 不同聊天想自动换记忆用这里。优先顺序为隐私限制 → 自动会话 → 软件项目绑定 → 手选项目。自动模式切换后先看浮窗是否已经更新。</p><article id="w104" class=""><a href="#w104">自动切换 / QQ、Codex、Chrome</a><div>勾选需要识别的软件。用标题或网站信息判断会话，不靠读取聊天正文。已识别的新会话首次输入时建档。指定软件识别失败时只用基础词库，同名标题可能无法区分。</div></article>
+<article id="w105" class=""><a href="#w105">共享常用词偏好</a><div>跨项目使用常用词排序倾向。不会把对象私有词库合并。与记忆组合里的「个人常用词偏好」同步。</div></article>
+<article id="w106" class=""><a href="#w106">绑定到顶部所选记忆</a><div>例如改名后多出新会话。先在顶部选择原来的项目和对象，再在表格选新会话这一行，最后点绑定。方向是“让这一行使用顶部记忆”。</div></article>
+<article id="w107" class=""><a href="#w107">查看记忆</a><div>选中一行后，会把关联的项目和对象切到顶部供查看。切换前先处理未保存的文档预览。</div></article>
+<article id="w108" class=""><a href="#w108">暂停 / 恢复</a><div>只让选中的会话暂时使用基础拼音，保留绑定。再点恢复。只想暂停当前聊天时不用排除整个软件。</div></article>
+<article id="w109" class=""><a href="#w109">解除绑定</a><div>移除会话关联并取消暂停，原来的对象词库保留。自动切换仍开着时，以后可能重新建档。</div></article>
+<article id="w110" class="risk"><a href="#w110">清空共享偏好</a><div>清掉跨范围累积的常用词偏好，保留各项目和对象词库。只想暂时不用时关掉共享开关。</div></article></section>
+<section id="p16"><h2><em>旧版</em>试打与补全、个人记忆</h2><p>从「项目记忆 → 备份与高级管理 → 打开原试打窗口管理记录」进入。两个页签的旧窗口有独立的练习开关。</p><article id="w111" class=""><a href="#w111">混拼 / 固定演示 / 实时三段</a><div>填入现成练习。固定演示用于熟悉 Tab，实时三段看实际预测，结果可以不同。</div></article>
+<article id="w112" class=""><a href="#w112">同音词 ① / 同音词 ② / 新名字</a><div>对比 yiyi 在不同前文里的排名，或练习给新名字配拼音。</div></article>
+<article id="w113" class=""><a href="#w113">学习选词和本次试打的补全长度偏好</a><div>允许练习窗口根据选词和接受段数记录反馈。固定演示除外。与「学习改写与采纳」独立。</div></article>
+<article id="w114" class=""><a href="#w114">改写练习 / 确认修改</a><div>勾「学习改写与采纳」，点练习，空格选「我认为」，在结果框改为「我觉得」，20 秒内确认。重复三次后再试，可能出现可点的「习惯说法」。</div></article>
+<article id="w115" class=""><a href="#w115">撤销反馈 / 修改反馈</a><div>前者撤销本次最近一条反馈，后者查看并管理当前项目的改写记录。不自动修改原文。</div></article>
+<article id="w116" class=""><a href="#w116">记入当前拼音 / 撤销上次学习</a><div>手动配对当前拼音和目标词，或撤回最近一次学习。和撤销改写反馈不同。</div></article>
+<article id="w117" class=""><a href="#w117">减少推荐首选词 / 重置偏好</a><div>降低当前第一候选的推荐倾向，或重置相应偏好。想保留这个词但不要总排第一，先试降低。</div></article>
+<article id="w118" class="risk"><a href="#w118">忘掉词语 / 撤销近一小时 / 清空手选 / 按左侧来源撤销</a><div>分别针对词、最近时段、手选记录或选定来源。操作前看清左侧范围与确认提示，优先使用影响最小的一项。</div></article></section>
+<section id="p17"><h2><em>独立</em>独立引擎试用</h2><p>看到「项目词库」而没有九页侧栏，就按这里操作。安装助手的「立即试打」只打开练习窗口。要在其他软件使用，需要启动试用服务。</p><article id="w119" class=""><a href="#w119">临时词库（默认） / 使用本地词库</a><div>临时词库退出丢弃，本地词库把词与拼音明文保存在独立试用库，不读取日用版词条。不要为了试按钮就开启本地保存。</div></article>
+<article id="w120" class=""><a href="#w120">无痕模式（仅基础拼音） / 光标上下文</a><div>安装版每次启动默认无痕，不继承日用版软件排除。无痕时项目词库不可用。退出无痕后可单独允许读取光标附近文字。</div></article>
+<article id="w121" class=""><a href="#w121">临时自动记词 / 自动记词 / 技术词优先</a><div>自动记词的保存位置取决于开局选择。技术词优先适合写开发术语，普通聊天不必打开。</div></article>
+<article id="w122" class=""><a href="#w122">自适应续写 / 常用表达偏好</a><div>前者按采纳情况调整提示时机和长度，后者只统计内置说法的偏好。仅本次试用，不用它们记录自创短语。</div></article>
+<article id="w123" class=""><a href="#w123">个人排序训练</a><div>按选词调整候选顺序，和续写偏好分开。训练样本只留内存，关掉或退出会清空相应内存数据。</div></article>
+<article id="w124" class=""><a href="#w124">项目词库 / 新建项目 / 刷新 / 完成</a><div>开管理窗口、新建项目、重新读取列表或关管理窗口。完成不等于退出服务。窗口显示最近选词范围，可检查绑定是否覆盖了手选。</div></article>
+<article id="w125" class=""><a href="#w125">新建对象 / 指定软件 / 删除对象</a><div>手动指定对象和程序，两个都匹配才使用私有词，不读聊天标题。换人时要手动切。删除前核对对象，单纯切换不必删除。</div></article>
+<article id="w126" class=""><a href="#w126">记住 / 仅姓名栏</a><div>填汉字和全拼，点记住或回车固定词条。「仅姓名栏」只在识别到姓名栏时使用，需开光标上下文，本次有效且不能固定。</div></article>
+<article id="w127" class=""><a href="#w127">固定 / 取消固定 / 删除所选</a><div>切换保留状态，或移除指定记录。操作前先看当前项目、对象和列表。</div></article>
+<article id="w128" class=""><a href="#w128">文档学习 / 选择本地文档 / 导入所选词</a><div>先回到项目通用范围，再预览，用全选、取消全选或单独勾选确定词条。更新同一文档会替换该文档原词条。「撤销所选文档」只撤掉文档贡献。</div></article>
+<article id="w129" class=""><a href="#w129">软件绑定 / 绑定程序 / 解除所选绑定</a><div>让程序自动使用一个项目。此处绑定的是项目，不能据此判断正在和谁聊天。</div></article>
+<article id="w130" class=""><a href="#w130">个人模型 / 保存模型 / 载入模型</a><div>在本地词库并开启训练时，可手动保留或载入当前范围模型。保存和载入会清空对应样本。切换范围前先确认模型属于谁。</div></article>
+<article id="w131" class="risk"><a href="#w131">重置偏好 / 清空当前列表</a><div>前者清除所选范围的训练样本、内存模型、已保存模型和续写反馈，保留词条和文档。后者清除当前列表词条。仔细读确认框，不要当成刷新。</div></article>
+<article id="w132" class=""><a href="#w132">退出试用</a><div>先切回其他输入法，再退出试用。要恢复日用版，另开桌面「Echo 回声拼音」。</div></article></section></div></main><footer><a href="#top">↑ 搜索</a></footer>
+<script>
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),q=$('#q'),secs=all('main section').slice(1),links=all('nav a')
+function search(){
+ const key=q.value.toLowerCase().trim().split(/\s+/);let count=0
+ $('#help').hidden=!!key[0]
+ secs.forEach((s,i)=>{let found=0;const head=s.querySelector('h2').textContent+' '+s.querySelector('p').textContent
+ for(const r of s.querySelectorAll('article')){r.hidden=!key.every(k=>(head+r.textContent).toLowerCase().includes(k));if(!r.hidden)found++}
+ count+=found;s.hidden=!found;links[i].hidden=!found})
+ $('#info').textContent=key[0]?(count?'找到 '+count+' 组相关操作':'没有找到。试试更短的字，如「词」「角色」「绑定」。'):secs.length+' 个主题　/　'+all('section article').length+' 组操作　·　点名称可定位说明，不会改动 Echo 设置。'
+}
+function clearAll(){q.value='';search()}
+q.oninput=search;$('form').onreset=clearAll;$('form').onsubmit=e=>e.preventDefault()
+function locate(){const el=document.getElementById(location.hash.slice(1));if(!el)return;if(el.hidden||el.closest('section')?.hidden)clearAll();el.scrollIntoView()}
+$('select').onchange=e=>{if(e.target.value){clearAll();location.hash=e.target.value;locate();e.target.value=''}}
+for(const a of all('header a,nav a'))a.onclick=clearAll
+window.onhashchange=locate
+function current(){let i=-1;secs.forEach((s,j)=>{if(!s.hidden&&s.getBoundingClientRect().top<150)i=j});links.forEach((l,j)=>l.classList.toggle('active',i===j))}
+window.addEventListener('scroll',current,{passive:true});search();locate();current()
+</script></html>

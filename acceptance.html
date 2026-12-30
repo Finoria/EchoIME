@@ -1,0 +1,1166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Echo 回声拼音 · r167 功能验收</title>
+<style>
+:root{--bg:#f4f6fa;--ink:#192b43;--muted:#586b82;--line:#dce3ed;--blue:#245dd8;--soft:#eaf1ff;--green:#08755c;--danger:#ab452c;--paper:#fff}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 "Microsoft YaHei UI","PingFang SC",sans-serif}
+button,select,input,textarea{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button,select,input{border:1px solid var(--line);border-radius:9px;background:white;padding:8px 14px;line-height:1.5}
+button{font-weight:500;transition:background-color .12s,border-color .12s}
+button:hover:not(:disabled),select:hover{border-color:#a7bde5;background:#f3f7ff}
+button:disabled{cursor:not-allowed;opacity:.53}
+:focus-visible{outline:3px solid #97b9fc;outline-offset:2px}
+button.primary{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+button.primary:hover:not(:disabled){background:#184bbd;border-color:#184bbd}
+svg{vertical-align:-.18em}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(24px,2.6vw,31px);letter-spacing:-.04em;line-height:1.35}
+h2{font-size:21px;line-height:1.45}
+small,.fine{font-size:13px;color:var(--muted)}
+.wrap{width:min(1220px,calc(100% - 72px));margin:auto}
+.flex,.between,.brand,.topbar,.controls,.choices,.progressline,.stats{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.between,.topbar,.progressline{justify-content:space-between}
+header{position:sticky;top:0;background:white;border-bottom:1px solid var(--line);z-index:5}
+.topbar{min-height:78px;padding-block:12px}
+.brand{font-size:16px;font-weight:600;gap:8px}
+.brand b{font:700 24px/1 "Segoe UI",sans-serif;color:#174fbe;letter-spacing:-1px}
+.brand em{font:600 13px "Segoe UI",sans-serif;border-radius:6px;background:var(--soft);padding:4px 9px;color:var(--blue);margin-left:4px}
+#report{padding:10px 18px}
+#saved{font-size:13px;color:var(--green);margin-right:9px}
+#saveLabel{display:inline-flex;align-items:center;gap:3px;color:#50667e;font-size:13px;cursor:pointer;margin-right:7px}
+#saved.warn,.warn{color:var(--danger)}
+.layout{display:grid;grid-template-columns:243px minmax(0,1fr);gap:34px;align-items:start;padding-block:28px 70px}
+aside{position:sticky;top:92px;max-height:calc(100vh - 104px);overflow:auto;scrollbar-width:thin}
+#nav,.panel,article,dialog{background:var(--paper);border-radius:16px;border:1px solid var(--line);box-shadow:0 2px 5px #18335803}
+#nav{padding:12px}
+#nav h3{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:1px;padding:16px 12px 6px}
+#nav button{width:100%;border:0;display:flex;align-items:center;gap:9px;justify-content:space-between;text-align:left;padding:9px 12px;font-size:14px;margin:2px 0}
+#nav button[aria-current=true]{color:#164fc8;background:var(--soft);font-weight:700}
+#nav button b{font:500 12px "Segoe UI",sans-serif;min-width:35px;text-align:right;color:var(--muted)}
+#nav button[aria-current=true] b{color:var(--blue)}
+#nav button span{display:flex;align-items:center;gap:7px}
+#nav button[data-key=problems] b{color:var(--danger)}
+#nav .rule{border-top:1px solid var(--line);margin:10px 7px 0}
+aside .fine{padding:12px 10px 0;line-height:1.8}
+main{min-width:0}
+.hero{padding:24px 27px 22px;background:linear-gradient(110deg,#fff 50%,#f7faff)}
+.hero p{color:var(--muted);margin-top:5px;font-size:14px}
+.progressline{margin-top:20px;font-size:14px}
+#numbers{font-variant-numeric:tabular-nums}
+#track{height:8px;background:#e5ebf4;border-radius:8px;overflow:hidden;display:flex;margin:9px 0 12px}
+#track span:first-child{background:#138369}
+#track span:last-child{background:#dc7454}
+.stats{font-size:13px;color:var(--muted);gap:6px 22px}
+.stats b{font-size:15px;font-variant-numeric:tabular-nums;color:var(--ink);margin-left:5px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:#b9c6d8}
+.dot.s1{background:#138369}.dot.s2{background:#dc7454}.dot.s3{background:#dbaf5c}
+.heading{margin:24px 0 11px;gap:13px}
+.controls{gap:8px}
+.controls input{width:210px;min-width:0}
+.controls select,.controls input{font-size:14px;min-height:41px}
+#intro{color:#495e78;font-size:14px;margin:0 0 15px;max-width:68em}
+#mobile{display:none}
+.handover{padding:13px 16px;margin:17px 0 12px;color:#165b50;background:#eef9f4;border-color:#d5e9df;font-size:14px}
+#component{padding:16px 20px;background:#fff9ed;margin-bottom:12px}
+#component select{max-width:100%;margin:8px 0;display:block}
+#guidance{font-size:14px}
+article{padding:19px 23px;margin-bottom:14px;scroll-margin-top:98px;overflow-wrap:anywhere}
+article[data-state="2"]{border-color:#ebb5a9}
+article[data-state="1"]{border-color:#bddcd1}
+article h3{font-size:17px;line-height:1.55}
+.badge{font:700 13px/1.8 "Segoe UI",sans-serif;color:#2058c9;border-radius:7px;background:#eaf1ff;min-width:38px;text-align:center;padding:1px 7px}
+.scope{font-size:12px;background:#f0f3f8;color:#48617e;font-weight:500;border-radius:7px;padding:3px 10px}
+.scope.live{background:#e7f6f0;color:#0c7156}
+.scope.optional{background:#fff2dd;color:#95581d}
+.step{display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px;margin-top:12px;color:#2e425d;align-items:start;line-height:1.78}
+.step b{font-size:13px;line-height:2.06;color:#66778d}
+.step.expect{margin-top:6px}.expect b{color:var(--green)}
+.files{margin:8px 0 0 56px;display:flex;gap:8px;flex-wrap:wrap}
+.files a{color:var(--blue);text-underline-offset:4px;font-size:14px;word-break:break-all}
+.actions{margin-top:15px;padding-top:14px;border-top:1px solid #ebeff5}
+.choices{gap:7px}
+.choices button,.ghost{font-size:14px;padding:6px 13px}
+.choices button[data-v="1"]{color:var(--green)}
+.choices button[data-v="2"]{color:var(--danger)}
+.choices button[aria-pressed="true"]{background:#52637b;color:#fff;border-color:transparent}
+.choices button[data-v="1"][aria-pressed=true]{background:var(--green);color:white}
+.choices button[data-v="2"][aria-pressed=true]{background:var(--danger);color:white}
+.ghost{background:transparent;border:0;color:var(--blue);padding-inline:5px}
+.notes{margin-top:11px}
+textarea{display:block;padding:10px 12px;width:100%;border:1px solid #cbd7e6;border-radius:9px;resize:vertical;line-height:1.6;min-height:70px;background:#fbfcff}
+textarea::placeholder,input::placeholder{color:#708197}
+.legacy{font-size:12px;color:var(--muted)}
+#empty{padding:32px;text-align:center}
+#empty p{margin-bottom:15px}
+details{font-size:14px;margin-top:16px;padding:12px 18px}
+summary{font-weight:bold;cursor:pointer}
+details p,details ol{color:var(--muted);margin:10px 0}
+footer{padding:15px 0;line-height:1.85}
+dialog{color:var(--ink);width:min(690px,93vw);max-height:90vh;padding:25px;box-shadow:0 18px 68px #071b4238;overflow:auto}
+dialog::backdrop{background:#11233c65}
+dialog textarea{font-size:14px;min-height:35vh;margin-block:15px}
+dialog label,footer label{cursor:pointer}
+input[type=checkbox]{accent-color:var(--blue);vertical-align:-2px;width:16px;height:16px}
+#message{min-height:1.7em;color:var(--green);font-size:14px}
+#close{font-size:22px;line-height:1.1;padding:4px 9px;color:var(--muted)}
+#legacyText{white-space:pre-wrap;overflow-wrap:anywhere}
+#footnav{margin:20px 0}
+@media(max-width:990px){
+ .wrap{width:calc(100% - 38px)}.layout{grid-template-columns:205px minmax(0,1fr);gap:18px}
+ #nav{padding:8px}#nav button{padding:8px;font-size:13px}#nav button b{min-width:30px}
+ .controls input{width:178px}.hero{padding:18px}.hero p{font-size:13px}article{padding:16px}
+}
+@media(max-width:800px){
+ .wrap{width:min(680px,calc(100% - 26px))}.layout{display:block;padding-top:14px}
+ aside{display:none}#mobile{display:block;width:100%;margin-top:14px;color:var(--blue);font-weight:bold}
+ .brand{font-size:14px}.brand b{font-size:21px}.brand svg{width:33px}.brand em{margin-left:1px}
+ .topbar{min-height:64px}.topbar .flex{gap:4px}#saveLabel{display:none}#saved{font-size:12px;margin:0}#report{padding:7px 11px;font-size:14px}
+ .heading{margin-top:18px}.hero .between{align-items:flex-start}.hero p{margin-top:3px}
+ .progressline{margin-top:15px}.step{grid-template-columns:35px minmax(0,1fr);gap:4px}
+ .step p{font-size:14px}.files{margin-left:39px}.stats{gap:6px 12px}.stats b{margin-left:3px;font-size:14px}
+ .controls{width:100%;flex-wrap:nowrap}.controls input{flex:1 1 auto;width:110px}
+ .heading h2{font-size:19px}article h3{font-size:16px}.choices{gap:5px}
+ .choices button,.ghost{font-size:13px;padding:7px 10px}.actions{gap:6px}.badge{min-width:32px}
+ dialog{padding:16px}#reportText{min-height:34vh}
+}
+@media(max-width:540px){
+ #saved{display:none}.hero{padding:16px}.brand{gap:5px}#next{font-size:13px;padding:7px 11px}
+ .hero .between>div{display:contents}.hero .between p{order:2;width:100%}
+ .choices button{padding:7px 9px}.choices{gap:5px}.actions .ghost{padding-inline:3px}
+ article{padding:15px}.stats{gap:5px 10px}.stats span{font-size:12px}
+}
+@media print{
+ body{background:white}.wrap{width:100%}.layout{display:block}aside,header button,#next,.controls,#mobile,.ghost,#footnav,footer{display:none!important}
+ article{break-inside:avoid}.choices button[aria-pressed=false]{display:none}article,.hero{box-shadow:none}
+}
+@media(min-width:801px){#mobileSave{display:none}}
+@media(max-width:355px){.brand em{display:none}.choices button{padding:6px}.brand b{font-size:17px}#report{padding:6px}}
+@media(max-height:540px){header{position:static}aside{top:8px;max-height:calc(100vh - 16px)}}
+@media print{header{position:static}#saveLabel{display:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="topbar wrap">
+  <div class="brand">
+   <svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#245dd8"/><path d="M8 17v6m6-12v18m6-23v28m6-22v16m6-12v8" fill="none" stroke="#fff" stroke-width="2.7" stroke-linecap="round"/></svg>
+   <b>Echo</b> 回声拼音 <em>r167</em>
+  </div>
+  <div class="flex"><span id="saved" role="status">本地验收</span><label id="saveLabel"><input id="remember" type="checkbox"> 保存备注</label><button id="report" class="primary">反馈汇总 <span aria-hidden="true">↗</span></button></div>
+ </div>
+</header>
+<div class="wrap layout">
+ <aside><nav id="nav" aria-label="验收分组"></nav><p class="fine">只在此浏览器记录结果。你可以分几次完成，选测项目单独计数。</p></aside>
+ <main>
+  <section class="panel hero">
+   <div class="between">
+    <div><h1>功能验收</h1><p>先试 8 项，再按模块检查。记录问题后可导出反馈。</p></div>
+    <button id="next" class="primary">开始快测　→</button>
+   </div>
+   <div class="progressline"><strong id="totalTitle">主线验收</strong><span id="numbers"></span></div>
+   <div id="track" role="progressbar" aria-label="主线已测" aria-valuemin="0"><span></span><span></span></div>
+   <div id="stats" class="stats" aria-live="polite"></div>
+  </section>
+  <select id="mobile" aria-label="选择验收分组"></select>
+  <div class="heading between">
+   <div class="flex"><h2 id="heading"></h2><small id="visible" role="status"></small></div>
+   <div class="controls">
+    <input id="find" type="search" aria-label="搜索全部验收项" placeholder="搜索编号、功能或快捷键">
+    <select id="filter" aria-label="按状态筛选"><option value="all">全部状态</option><option value="0">未测</option><option value="2">有问题</option><option value="3">暂不测</option><option value="1">通过</option><option value="memo">有备注</option></select>
+   </div>
+  </div>
+  <p id="intro"></p>
+  <section class="panel" id="component" hidden>
+   <label for="version">按测试环境中 Check.cmd 的 Echo native 结果选择</label>
+   <select id="version">
+    <option value="">还没核对版本</option><option value="old">0.9.0 或其他版本</option>
+    <option value="Conflict">0.9.2 / Conflict</option><option value="Fresh">0.9.2 / Fresh</option>
+    <option value="Unknown">0.9.2 / Unknown</option><option value="Shared">0.9.2 / Shared</option>
+   </select>
+   <p id="guidance"></p>
+  </section>
+  <div id="list"></div>
+  <section class="panel" id="empty" hidden><p></p><button id="clearFilter">查看全表</button></section>
+  <div id="footnav" class="between"><button id="top">回到顶部 ↑</button><button id="nextGroup">下一组 →</button></div>
+  <details class="panel" id="help">
+   <summary>怎样验收，哪些操作可以跳过？</summary>
+   <p>试打组用桌面「Echo 新界面试打」，它和日用版同为 r167，使用临时词库。不要用旧版「Echo 功能预览」代替。日用组在控制中心按 Ctrl+1 查看左下角版本，建议用空白记事本。检索后请注意每张卡上的环境。</p>
+   <p>角色试写、真实会话、训练和独立试用均按意愿进行。不要为了打分导入私人文件、启用训练、修改注册、删除日用数据或更换系统默认输入法。记不准结果就选「暂不测」。</p>
+   <p>快测复用主线记录，不重复计数。已测等于通过加有问题，暂不测单列。旧记录仅供参考。发布前还需另做全新系统安装与卸载、第三方分发核对、长期性能和隐私复核。</p>
+  </details>
+  <details id="legacy" class="panel" hidden><summary>查看旧版记录（不计入本轮）</summary><p id="legacyText"></p></details>
+  <footer class="fine">
+   <p id="storageInfo"></p>
+   <p>此页不读取输入法或聊天，不上传数据。请只记操作和现象，避免填写真实姓名、聊天内容或凭据。换浏览器或移动文件前可在「反馈汇总」里备份。</p>
+   <div class="between"><label id="mobileSave"><input id="remember2" type="checkbox"> 在此浏览器同时保存备注</label><button class="ghost warn" id="reset">清空本轮记录</button></div>
+  </footer>
+ </main>
+</div>
+<dialog id="dialog" aria-labelledby="sheetTitle">
+ <div class="between"><h2 id="sheetTitle">反馈汇总</h2><button id="close" aria-label="关闭反馈汇总">×</button></div>
+ <p class="fine">汇总覆盖全部分组，与当前筛选无关。仅在你手动复制或下载时导出。</p>
+ <div class="between"><label><input type="checkbox" id="withNotes" checked> 包含手写备注</label><label><input type="checkbox" id="issues"> 只列问题与待改进项</label></div>
+ <textarea id="reportText" aria-label="验收反馈文本" readonly></textarea>
+ <div class="flex"><button id="copy" class="primary">复制反馈</button><button id="download">下载 TXT</button></div>
+ <p id="message" role="status"></p>
+ <details><summary>本地备份与恢复</summary>
+  <p>备份包含所有状态和备注，文件是明文。恢复会替换本页本轮记录，确认前请核对。</p>
+  <div class="flex"><button id="backup">下载 JSON 备份</button><button id="restore">读取备份</button><input type="file" id="upload" hidden accept=".json,application/json"></div>
+ </details>
+</dialog>
+<noscript>请使用支持 JavaScript 的浏览器打开本地文件。</noscript>
+<script>
+const groups=[
+  [
+    "start",
+    "首页与基础输入",
+    "试打",
+    "打开桌面「Echo 新界面试打」，点「全部功能」，在左下角核对 r167 · 试打 · 双模型。在拼音框用英文键盘打字。临时数据关闭后清空。",
+    [
+      [
+        "A16",
+        "确认新版与九页设置",
+        "打开「Echo 新界面试打」，点「全部功能」，核对左下角版本。依次试 Ctrl+1 至 Ctrl+9，再按 Ctrl+0。",
+        "能看到 r167 和试打标识。九个设置页均能打开，Ctrl+0 回到任务首页。"
+      ],
+      [
+        "A1",
+        "三段 Tab",
+        "按 Ctrl+1 打开「输入预览」，点「重置示例」。点一下拼音框，连续按三次 Tab。",
+        "依次得到「我今天」「早上」「去了一趟公司」，只追加新段，不重复前文。"
+      ],
+      [
+        "A2",
+        "翻页与来源",
+        "点「清空试打」，在拼音框输入 shi，按 → 再按 ←，点击「查看来源」。",
+        "前后两页能切换，每页最多六项，来源随当前页改变。"
+      ],
+      [
+        "A17",
+        "真实候选与固定示例",
+        "点「实测 wojt」，等结果稳定，打开「查看来源」。按空格后清空试打，再点「重置示例」。",
+        "实测可选到「我今天」，能查看候选来源。重置后标明固定示例，固定文字不会被计作学习。"
+      ],
+      [
+        "A18",
+        "模型加载与双模型预热",
+        "Ctrl+6 → 模型加载。先记下当前模式，选择「双模型预热」。等状态就绪，再点「实测 wojt」，最后恢复原模式。",
+        "能看到双模型就绪，首选正常。不会因此启用角色生成。若已开无痕或关闭 AI，请先退出这两种状态再测。"
+      ],
+      [
+        "A19",
+        "关闭 AI 与恢复",
+        "仅在临时试打里关闭「外观与输入 → 启用本地 AI 排序与补全」。清空后输入 shi，随后重新开启，点「实测 wojt」。",
+        "关闭后仍能选基础候选，旧续写撤下。重新开启后可再次使用本地预测。"
+      ],
+      [
+        "A20",
+        "补全策略和选词后预测",
+        "在「外观与输入」切换补全策略。关闭「选词后继续预测」，实测 wojt 后按空格，再打开同一开关重试。",
+        "关闭时选词后没有下一段。重新开启后允许有提示，是否出现取决于语境。测完回到均衡模式。"
+      ],
+      [
+        "A21",
+        "配色、字体和字号",
+        "Ctrl+6 调整配色、字体和字号，观察预览，点「恢复默认外观」。再试缩小窗口。",
+        "示例候选可读，翻页按钮不互相遮挡，恢复后外观回到默认值。"
+      ]
+    ]
+  ],
+  [
+    "memory",
+    "项目与对象记忆",
+    "试打",
+    "只在「Echo 新界面试打」新建虚构项目。A3 建立的「海港试验」会在本组复用，关闭临时窗口后需要重建。",
+    [
+      [
+        "A3",
+        "记住自定义词",
+        "按 Ctrl+2 进「项目记忆」。用顶部「＋ 新建」建立临时项目「海港试验」，填「林夕瑶」和 linxiyao，点「添加并固定」。",
+        "按 Ctrl+1 回到输入预览，分别清空后试 linxiyao、lxy、linxy。检查三个候选列表能否找到同一个人名。"
+      ],
+      [
+        "A4",
+        "对象隔离",
+        "在「对话对象」新建「甲」，添加「雾鲸号」及 wujinghao。切到「未选择」再切回「甲」。",
+        "对象词表只在甲下面显示该词。请按词条来源判断，同名普通词可能仍被预测。"
+      ],
+      [
+        "M1",
+        "词条权重、固定与忘词",
+        "在临时项目中手动添加「落霞湾」和 luoxiawan。选中词条，试提高、降低权重，固定后取消固定。点「忘掉」先取消，再只确认这个测试词。",
+        "权重或状态随操作变化。取消时词仍在，确认后从该范围词表消失。普通字典仍可能提供同名词。"
+      ],
+      [
+        "M2",
+        "记忆组合按层启停",
+        "给 A3 项目添加测试词，选中 A4 对象。到「项目记忆 → 记忆组合」，依次暂停项目知识、对象词库和角色风格，逐次保存并试打。最后恢复。",
+        "暂停相应来源后不再借用它的内容，恢复后原词仍在。按「查看来源」判断，普通同名候选不算串词。"
+      ],
+      [
+        "A6",
+        "项目间共享与撤销",
+        "保留 A3 的词条。新建「灯塔试验」，到「项目记忆 → 项目间选词」选来源「海港试验」。只选林夕瑶，核对方向后尝试继承，再撤销该批。",
+        "目标项目能看到继承词，撤销后来源项目仍保留原词。不要操作日用项目。"
+      ],
+      [
+        "M3",
+        "合并同名项目词",
+        "在 A6 两个项目分别添加同一测试词，打开「项目间选词」。选来源及目标，选择「合并」，核对预览再确认并撤销该批。",
+        "只有主动选择的项目词参与。对象私有词、角色口癖不在共享列表，撤销不会删掉目标此前已有的那份词。"
+      ],
+      [
+        "A12",
+        "来源明细与撤销",
+        "只在临时预览里新建「词条练习」项目。添加并固定「云帆港」和 yunfangang，选中它，点「来源明细」。先取消一次撤销，再确认撤销「手动添加」。",
+        "明细显示最近记录时间和固定状态。取消后词条仍在，确认撤销唯一来源后从当前词表移除。其他项目不受影响。"
+      ],
+      [
+        "A10",
+        "软件改绑与解除",
+        "在「外观与输入」用虚构文件名 echo-demo.exe 关联当前项目。新建另一个临时项目，进入「管理全部绑定」，搜索 demo，先取消改绑，再确认改绑，最后解除。",
+        "取消时仍指向原项目，确认后指向新项目。解除后搜索不到这条绑定，两个项目仍在。"
+      ],
+      [
+        "M4",
+        "退出对话与删除测试对象",
+        "只在临时项目新建「测试乙」，给它添加专名。点「退出对话」，重新选择，再删除该对象并同名重建。",
+        "退出后使用项目通用记忆。同名新对象不继承旧对象词条，原项目词仍在。"
+      ],
+      [
+        "A9",
+        "删除临时项目",
+        "仅在临时预览中新建「灯塔清理练习」，添加测试词和对象。在「项目记忆 → 记忆组合 → 删除整个项目」先取消，再输入该项目全名确认。",
+        "取消后内容都在。确认后回到「试用」，同名重建看不到旧词和对象。其他项目保留。"
+      ]
+    ]
+  ],
+  [
+    "docs",
+    "文档与历史导入",
+    "试打",
+    "在临时项目中使用虚构样例。带下载按钮的条目会生成本地测试文件，无需选择真实文档、QQ 聊天或 Agent 会话。",
+    [
+      [
+        "A5",
+        "文档预览与取消",
+        "回到「未选择」，点「导入文档 → 示例剧本」，先取消预览，再重新预览并确认更新。",
+        "取消时没有导入，确认后在文档列表看到示例。只用内置剧本。"
+      ],
+      [
+        "A11",
+        "敏感文档预览",
+        "在「导入文档 → 选文档」打开下方虚构样例。核对过滤结果后点「取消预览」。",
+        "显示过滤行数 2。能看到「栖雾港」，看不到「烟云小舟」。取消后没有新增来源。",
+        "filter"
+      ],
+      [
+        "A14",
+        "重新分析文档",
+        "在临时预览新建「文档练习」项目，点「导入文档 → 示例剧本」。选中「栖雾港」，点「预览排除词」并确认更新。选中刚导入的文档，点「重新分析所选文档」，先取消预览，再重新分析并确认。",
+        "重新分析后「栖雾港」前有 ＋，可查看新增和移除数量。取消后仍保留原来的排除结果。确认后恢复该词，文档列表只有一份示例。"
+      ],
+      [
+        "A15",
+        "跳过文档更新",
+        "完成 A14 后，在同一个临时项目重新分析示例剧本，排除「栖雾港」。点「确认更新」，在移除确认框选「否」，再点「跳过所选文档」。",
+        "移除项标有 －。选「否」回到预览，跳过最后一份文档后退出预览，原来的「栖雾港」仍在。"
+      ],
+      [
+        "G1",
+        "文件夹批量导入",
+        "将下面两个样例存进同一个全新空文件夹。在「导入文档 → 选文件夹」选该文件夹。预览并排除一个词，再确认剩余内容。",
+        "两份文档都能预览。排除项不加入词库，其余测试词能查看各自来源。",
+        "doc1 doc2"
+      ],
+      [
+        "G2",
+        "文档定位和移除",
+        "对 G1 导入的样例使用「按文档定位项目」。只移除其中一份测试文档，检查另一份文档及手动词条。",
+        "能定位到导入项目。只移除所选文档提供的来源，其他来源保留。"
+      ],
+      [
+        "G3",
+        "批量导入 Agent 提示词",
+        "在「导入文档 → 历史记录 → 选 Agent 会话」同时选择下方两份 JSONL。查看每份文件的词，试「从本批排除文件」后取消预览。",
+        "可见用户消息中的「栖雾港」「云帆港」，助手回复的「暮雪塔」不会被提取。取消后没有新来源。",
+        "agent1 agent2"
+      ],
+      [
+        "G4",
+        "QQ 记录按发言人筛选",
+        "在临时项目新建对象「记录样例」，打开「对话对象 → 导入历史 → 选 QQ 记录」。本人号码填虚构的 10001，选下方样例，检查后确认整批导入。",
+        "可见本人所说的「青瓦巷」，不会把另一方说的「暮雪塔」加入词表。词条落在当前对象下。",
+        "qq"
+      ],
+      [
+        "G5",
+        "历史记录按来源撤销",
+        "完成 G4 后切换到项目通用，再切回「记录样例」。打开历史记录，选中刚导入的 QQ 样例，点「移除所选来源」，先取消再确认。",
+        "测试词不会成为其他对象的私有词。取消保留记录，确认后该来源移除。"
+      ],
+      [
+        "G6",
+        "文档角色口癖",
+        "回到项目通用，导入内置「示例剧本」。在「导入文档」选择不同的说话角色，查看口癖，再切回自动识别。",
+        "口癖按说话人区分，切换不串入其他角色的内容。能区分文档里出现过的话和新场景生成的台词。"
+      ]
+    ]
+  ],
+  [
+    "wording",
+    "常用说法与简拼",
+    "试打",
+    "在「Echo 新界面试打 → 常用说法」勾选「本次试打启用」。用空白试打框，按 Ctrl+Enter 接绿色建议。各项可先清空当前临时范围，避免练习互相影响。",
+    [
+      [
+        "E1",
+        "学会整词与推测新词",
+        "在「日常表达」连点三次「谢谢您」，再点三次「感谢您」。点 mafan，看到绿色提示后按 Ctrl+Enter。",
+        "显示「已学」与「推测」，可输入「麻烦您了」。点偏好能核对依据，使用建议不会给自己加分。"
+      ],
+      [
+        "E2",
+        "改口、忽略和恢复",
+        "完成 E1 后，选一次「麻烦你了」。再点该行「忽略」，查看按钮状态后点「恢复」。",
+        "改口暂停旧推测，忽略后该行不再学习或提示。恢复可重新学习，旧分数不会回来。"
+      ],
+      [
+        "E3",
+        "分段学习与句式简拼",
+        "清空当前临时范围。在空白框分段选「我先」「看」「看」，清空文字后重复，共三次。到「我先…」点三次「我先问问」，勾选「句式简拼」，试 wxc、woxc、woxiancha。",
+        "同一完整选择只计一次。三种拼写都可用 Ctrl+Enter 得到「我先查查」，空格和数字仍按候选选词。"
+      ],
+      [
+        "E4",
+        "给没练过的动词试补",
+        "清空当前范围。在「我先…」各点三次「我先看看」「我先问问」。到「新动词」勾选「选词后试补新动词」，点「试打 · 我先研究」。按空格，再按 Ctrl+Enter。",
+        "出现绿色「试补『研究』」，写出「我先研究研究」。再试一次改按 Tab，仍采用普通续写。需打开选词后继续预测。"
+      ],
+      [
+        "E5",
+        "自己做和请对方做",
+        "按 Ctrl+1 回到输入预览，在「常用说法」勾选「本次试打启用」。切到「换个开头」，勾选「换个开头也试补」。左边各点三次「我先看看」「我再问问」，点「试打 · 我来查」，空格后按 Ctrl+Enter。回到右边各点三次「你先看一下」「帮我问一下」，同法试「请你查」。",
+        "左边得到「我来查查」，右边得到「请你查一下」。可点「查看依据」。试补按钮若没出现，记下当时的 Tab 第一段。"
+      ],
+      [
+        "E6",
+        "两个场景分别暂停",
+        "完成 E5 后，在左卡点一次相反用法。再试右卡，切换到另一个临时对象，最后切回原对象。",
+        "改口只暂停左边的推测。其他对象不继承这组选择，切回后原来的右卡仍然有效。"
+      ],
+      [
+        "E7",
+        "打断建议与快速 Tab",
+        "让绿色建议出现，继续输入其他拼音再按 Ctrl+Enter。清空后点「实测 wojt」，首选刚出现时按一次 Tab，等待下一段出现再按一次。",
+        "旧绿色建议不能再被接收。第二次 Tab 只追加新段，未生成时不应重复上一段。"
+      ],
+      [
+        "E8",
+        "记忆清空与隐私",
+        "练习任一内置项，关闭小面板再打开。随后取消「本次试打启用」再开启。重新练习后开无痕再退出无痕。",
+        "关小面板保留本次分数。关主开关、进入无痕或关闭 AI 后清空所有练习范围，恢复后需手动开启。"
+      ]
+    ]
+  ],
+  [
+    "style",
+    "表达风格与对白",
+    "试打",
+    "先用「Echo 新界面试打」里的虚构人物。离线盲评不调用模型。需要本机 Qwen 的新场景试写单独列在「作者与长期体验」。",
+    [
+      [
+        "F1",
+        "离线盲评 8 句",
+        "Ctrl+3 → 对白模拟 → 离线盲评 8 句。每句分别选说话人和使用意愿。用「上一句」改一题，最后点「揭晓全部」。",
+        "揭晓前不显示正确身份。结果分别统计角色辨认和使用意愿。关闭盲评再开，旧评分清空。此项验证流程，人物像不像留给作者判断。"
+      ],
+      [
+        "A7",
+        "表达风格与对白分组",
+        "「学习与训练 → 我的表达风格 → 查看示例」看统计。再去「导入文档 → 对白模拟 → 载入虚构示例」，校对说话人。",
+        "能看到两种不同功能，前者是表达统计，后者能分开角色台词。"
+      ],
+      [
+        "F2",
+        "校对台词和说话人",
+        "在「对白模拟」选择下方虚构剧本，点「识别说话人」。检查旁白与动作，合并「小林」和「林夕瑶」，尝试改归属、排除任一测试行。",
+        "角色和对白可以校对，动作与旁白不会混入有效台词。调整只作用于当前材料，无需调用模型。",
+        "play"
+      ],
+      [
+        "F3",
+        "个人风格预览与停用",
+        "Ctrl+5 → 我的表达风格。点「查看示例」，观察统计和开关，先取消预览。若要应用，选择下方两份 Agent 样例并预览，只在临时范围里操作。",
+        "预览或取消不影响原状态。样本不足时有明确提示。应用后可暂停、恢复，并且不把统计当作项目词条。",
+        "agent1 agent2"
+      ],
+      [
+        "F4",
+        "统计风格混合及版本回退",
+        "在「我的表达风格 → 风格包与角色」选择一套预设作为基础，再换一套调整比例。观察示例，应用一次，再恢复选中的历史版本。",
+        "能分辨基础风格与混合结果，回退后相应统计或开关恢复。比例只控制统计风格。"
+      ],
+      [
+        "F5",
+        "风格包只含表达统计",
+        "只在临时项目里使用预设。导出到新文件，查看 JSON 包含的字段，再从「导入预览」读回，先预览后取消。",
+        "导出不含对话原文、对象身份和个人词条。取消预览不会替换当前风格。"
+      ],
+      [
+        "A13",
+        "改写反馈与撤销预估",
+        "在临时预览的「学习与训练 → 管理改写反馈」载入虚构示例。筛选「同音纠正」，全选当前列表。先取消撤销，再确认。改选「跳过」并全选。",
+        "同音纠正净次数预估从 3 降到 0。取消后仍有 3 条，确认后其余 6 条跳过记录保留。选中这 6 条时，预估从精简变为均衡。关闭弹窗即丢弃示例。"
+      ]
+    ]
+  ],
+  [
+    "live",
+    "日用输入与浮窗",
+    "日用",
+    "关闭临时窗口，打开桌面「Echo 回声拼音」。点「全部功能」，确认左下角显示 r167 · 日用，等待服务运行。在空白记事本按 Win + 空格选 Echo，用虚构内容测试。",
+    [
+      [
+        "B9",
+        "日用入口和整合版本",
+        "按 Ctrl+1，核对左下角的 r167、日用、双模型与服务状态。Ctrl+1 找「常用说法」，Ctrl+3 找「对白模拟 → 离线盲评 8 句」，Ctrl+6 查看模型加载列表。",
+        "三个入口都能找到，列表包含「双模型预热」。进入页面不会自行开启个人训练或角色模拟。若仍显示旧版，先切回其他输入法，正常退出旧服务再重开桌面入口。"
+      ],
+      [
+        "B1",
+        "拼音与上屏",
+        "日用控制中心按 Ctrl+1，确认左下角是 r167 · 日用。在空白记事本按 Win + 空格选 Echo，分行试 wojt、wjt、wojintian 和 xi'an。空格选首项，数字选其他项，Enter 保留英文。",
+        "前三种输入都能找到「我今天」，最后一种可输入「西安」。空格不会漏字或重复。"
+      ],
+      [
+        "B10",
+        "键盘、鼠标与翻页",
+        "在记事本输入 shi，按 → 和 ←，再试 - 和 =、Page Down 和 Page Up。用鼠标点候选箭头、滚轮翻页，在第二页用数字或鼠标选词。",
+        "有下一页时每次翻一页，方向键不把候选窗关掉。页码一致，上屏的是当前页对应项。"
+      ],
+      [
+        "B11",
+        "中英文、撤销拼音与标点",
+        "在空白记事本中单按 Shift 切中英文，再切回来。输入 wojtt 后退格、Esc。另起一行输入拼音，等首选稳定，按逗号。",
+        "中英文切换可恢复。退格只删一个字母，Esc 不提交拼音。中文模式下标点和首选没有重复。"
+      ],
+      [
+        "B2",
+        "光标前后文",
+        "在允许「使用光标前后文」的情况下，输入「这件情」，把光标放在件和情之间，输入 shi。",
+        "检查能否选「事」得到「这件事情」，右侧文字不被覆盖。"
+      ],
+      [
+        "B3",
+        "选词后续写",
+        "确认「外观与输入 → 选词后继续预测」已开启。在记事本输入 wojt 后空格选词，有建议时按 Tab，再用 Esc 收起。没有提示可换句重试。",
+        "建议出现时只追加下一段，放弃时不自动上屏。没有建议可换句再试。"
+      ],
+      [
+        "B12",
+        "冷启动下快速空格",
+        "在按需加载时，第一次打 wojt 后立刻按空格。再慢打一次对照，连续试几次。若已选择预热，记录就绪前后的差异。",
+        "每次只提交一个词，不漏空格、不需再按。遇到异常，备注加载方式、是否首次输入及当时首选。"
+      ],
+      [
+        "B13",
+        "候选窗定位与稳定",
+        "在记事本窗口上方、底部和屏幕边缘分别打拼音，拖动文档窗口后再试。可选在另一块屏幕或不同缩放倍率下复测。",
+        "候选窗靠近插入点，连续输入时不反复上下跳动，不遮住正在确认的候选。"
+      ],
+      [
+        "B7",
+        "跨软件切换",
+        "在记事本、浏览器空白输入框和常用编辑器分别打同一组拼音，切出再切回。",
+        "候选跟随光标，翻页和选词可用，上一个窗口的未提交内容不串入。"
+      ],
+      [
+        "B14",
+        "浮窗展开和快速切换",
+        "在首页打开置顶浮窗。拖动图标、展开、收起，最小化控制中心，点图标返回。检查手选项目与对象，最后恢复原来的浮窗开关。",
+        "浮窗能移动、返回和切换。关闭浮窗不会停止输入服务，显示范围与当前选择一致。"
+      ],
+      [
+        "B15",
+        "日用试打框与外部输入分开",
+        "控制中心 Ctrl+1 → 常用说法，打开「本次试打启用」，重复 E5 的练习。在空白记事本正常打字时只看普通候选，不在聊天软件按 Ctrl+Enter。测完关闭练习开关。",
+        "日用控制中心也有绿色试补。Ctrl+Enter 只作用于试打框，其他软件保留各自的快捷键。外部输入不计入这项练习。"
+      ],
+      [
+        "B16",
+        "正常退出与重新打开",
+        "保存手头工作，先切到其他输入法。点控制中心「退出服务」，取消一次，确认仍可输入。方便时再正常退出并重开桌面主入口。",
+        "取消退出后服务仍可用。重新启动后已有项目和持久设置仍在，本次练习、训练授权与临时角色均未自动延续。"
+      ]
+    ]
+  ],
+  [
+    "privacy",
+    "统计、隐私与会话",
+    "日用",
+    "只测试你允许的功能。关闭的权限可以保持关闭并标「暂不测」。测试时避免真实凭据，操作前记下设置，结束后恢复。自动识别可能为新会话建档。",
+    [
+      [
+        "B5",
+        "统计、无痕与排除",
+        "Ctrl+7 看输入统计，Ctrl+8 进入隐私与排除。只在愿意改动时开无痕，在记事本试打，再恢复。另可用已排除程序复测。",
+        "无痕或排除范围只用基础拼音，不提供个人记忆和续写，不增加统计。"
+      ],
+      [
+        "B8",
+        "敏感上下文",
+        "仅在已开启光标前后文、统计和选词后续写，且记事本未被排除时测试。新开空白文档，粘贴虚构标签「验证码：」的内容，不含引号。记下输入统计，紧接着输入 wojt 并按空格。不要输入真实验证码。",
+        "仍能用基础拼音选词，不出现续写，本次不增加统计。换到空白新文档，普通输入应恢复计数。"
+      ],
+      [
+        "H1",
+        "统计开关与时间范围",
+        "Ctrl+7 看今天、近 7 天、近 30 天，在已开统计时用空白记事本提交几个合成词，稍候刷新。记录原开关，暂停统计后再试，最后恢复。",
+        "能按时间范围查看输入、首选和采纳统计。关闭后不再增长，统计页不显示输入原文。无需清空历史。"
+      ],
+      [
+        "H2",
+        "单独排除软件",
+        "Ctrl+8 检查已排除程序。用一个允许测试的编辑器对照排除前后；只移除自己刚加的测试项。",
+        "排除期间只有基础拼音，不调出个人词、续写或统计。其他未排除程序不受此项影响。"
+      ],
+      [
+        "B4",
+        "置顶浮窗与会话",
+        "最小化控制中心，观察浮窗。仅在已授权自动识别时，用 Ctrl+9 查看「会话绑定」，在两个测试会话或不同域名之间切换。",
+        "等待浮窗更新，检查项目和对象是否正确。可以只暂停一个标记，再恢复原绑定。手动切回后不应跟着自动变化。无需发送消息。"
+      ],
+      [
+        "H3",
+        "QQ 两个会话来回切换",
+        "只在已自愿开启 QQ 自动识别时，切换两个测试会话，分别停留后观察浮窗。切回第一个，留意对象和旧候选。无需发送消息。",
+        "甲乙之间记忆按识别结果切换。出现同名混淆、迟到提示或需要反复切换时记为问题，备注可用「甲／乙」代替真名。"
+      ],
+      [
+        "H4",
+        "Codex 会话切换",
+        "在已允许识别 Codex 时，切换两个有不同标题的测试会话。查看浮窗的识别与绑定状态，再切回。只观察，不发送指令。",
+        "已绑定时跟随各自的对象。未建档的会话能与已绑定状态区分，原候选不残留。"
+      ],
+      [
+        "H5",
+        "Chrome 域名与网页会话",
+        "在已允许识别 Chrome 时，切换两个不同域名的普通页面，观察浮窗，再回到原页面。有支持的会话页时另测同域名的两段对话。",
+        "不同域名按规则分开。支持会话识别的网站能区分对话；普通同域名标签页不要求每页独立。"
+      ],
+      [
+        "H6",
+        "暂停、改绑和同名歧义",
+        "只选可改动的测试会话。Ctrl+9 查看记忆，暂停该会话再恢复。核对顶部手选范围后试「绑定到顶部所选记忆」，测完恢复原绑定。",
+        "暂停期间不调入该记忆，恢复和改绑后范围正确。改名或同名判断错误请记下程序和切换顺序。"
+      ],
+      [
+        "H7",
+        "共享偏好与私有词边界",
+        "查看「会话绑定 → 共享常用词偏好」的说明。若已启用，切换两个测试对象，检查对象专用称呼的候选来源。",
+        "可共享的个人偏好不等于对象词库。甲的私有词不作为乙的对象词出现，不用清空共享历史。"
+      ],
+      [
+        "B6",
+        "历史导入与个人训练入口",
+        "看「导入文档 → 历史记录」和「学习与训练」。只检查入口，不选择真实文件，不开启训练。",
+        "能找到 QQ JSONL 等导出格式说明、记词和训练的独立开关。此项只验入口，不代表长期效果。"
+      ]
+    ]
+  ],
+  [
+    "author",
+    "作者与长期体验",
+    "选测",
+    "只在你决定测试时操作。对白分析与生成需本机 Ollama 和 Qwen 3.5 9B。其余条目可分几天体验，日用设置可能持久保留，无需为完成率开启训练。",
+    [
+      [
+        "A8",
+        "新情境下的角色试写",
+        "仅当本机 Ollama 和 Qwen 3.5 9B 已就绪时，在「Echo 新界面试打 → 导入文档 → 对白模拟」载入虚构示例。Ctrl 多选不同人物各一行，点「只分析选中角色」。给出场景「末班车已经开走」和同一个开头，匿名试写并揭晓，再试还原摘要。",
+        "比较普通续写与角色台词。语气能分辨，且没有照搬原句。缺少模型就标「暂不测」。"
+      ],
+      [
+        "I1",
+        "新场景逐句盲评",
+        "在临时试打版「对白模拟」完成分析后，给两个角色相同的新情境与台词开头。点「匿名试写 → 逐句盲评」，先判断角色，再判断是否愿意用。",
+        "能说出两人用词或语气的差别，没有只照抄旧对白。建议可用分不清、太像、跑题等简短备注。不要把真实对白写进反馈。"
+      ],
+      [
+        "I2",
+        "启用角色后连续两次 Tab",
+        "临时试打中退出对象对话，保持角色风格和本地 AI 开启。在对白模拟试写后手选角色，点「启用本次 Tab 续写」。回试打框选词，有分段时连续按两次 Tab，然后停用角色。",
+        "只接新段，没有重复开头、挤掉普通选词或自动发送。切项目、取消或停用后不会插入上一个角色的迟到建议。"
+      ],
+      [
+        "I3",
+        "逐字记名和三种拼写",
+        "仅当日用版已允许自动记词、前后文及本地保存时，在测试项目和空白文档反复用完整拼音逐字选「顾」「星」「澜」，每次另起一行。再试 guxinglan、gxl、guxl。",
+        "观察是否能调出同一姓名、是否误记周边文字。记下尝试次数、排名与误记，测完可移除仅为测试新增的词。"
+      ],
+      [
+        "I4",
+        "个人训练与自适应",
+        "日用版 Ctrl+5。只在自己本来就愿意训练时观察累计样本与空闲训练状态。若在使用试打反馈，Ctrl+6 选自适应，观察采纳和跳过后的提示时机。",
+        "训练、记词与试打反馈能分开控制。重启不会自行授权训练。记录是否打扰、是否错排，样本不足可暂不测。部分训练数据会本地保留。"
+      ],
+      [
+        "I5",
+        "长期使用和资源占用",
+        "在日常输入、切换应用和较长的空闲时段，观察控制中心状态与任务管理器中的 Echo 进程。可对比按需加载和预热，最后恢复原设置。",
+        "记录明显卡顿、输入丢失、风扇或内存异常及发生条件。预热本身会多占内存，区分首次加载和持续输入。"
+      ],
+      [
+        "I6",
+        "遗忘周期与纠错干扰",
+        "日常观察已固定词、近期学到的测试词和很久不用的词。记录你希望保留的时长，以及姓名误记、提示过长或纠错太频繁的情况。",
+        "能判断哪些词该继续保留、哪些需要更快遗忘。只写偏好或大致频率，无需提供真实词条。"
+      ],
+      [
+        "I7",
+        "备份与恢复的边界",
+        "日用控制中心 → 项目记忆 → 备份与高级管理。只读备份范围、合并和覆盖的说明，关窗返回。不要为了验收覆盖真实词库。",
+        "明确看到明文导出的范围和风险。此项只验入口与说明，实际还原由隔离测试负责。"
+      ]
+    ]
+  ],
+  [
+    "solo",
+    "独立引擎试用",
+    "选测",
+    "独立引擎与双模型日用版分开测试。先切到其他输入法，再正常退出日用 Echo。打开桌面「Echo 回声拼音（独立引擎试用）」，只用临时词库。结束后退出试用并重开日用入口。",
+    [
+      [
+        "C1",
+        "快速空格",
+        "在合成文档输入「我们周末去看」，上下文已开且非无痕时试 dy。分别立即按空格、等首选出现后按空格。",
+        "目标是一次上屏「电影」。如上屏「打印」、需要重按或卡住，请标「有问题」。"
+      ],
+      [
+        "C2",
+        "试用词库与对象",
+        "打开「项目词库」，在临时项目里添加测试词。指定软件和对象后切换对象或应用。",
+        "只有手选软件和对象均匹配才用对象私有词。独立版不自动读取聊天标题。"
+      ],
+      [
+        "C3",
+        "可选 · 临时学习",
+        "在临时词库模式查看自适应续写、个人排序训练与常用表达偏好。按需单独尝试，退出并重新进入临时模式。",
+        "三个开关可单独控制。新临时会话不继承上次的临时学习数据，未手动保存的试用词不保留。"
+      ],
+      [
+        "C4",
+        "技术词与常用语",
+        "非无痕时试同一个简拼，比较普通语境和技术语境，再切换「技术词优先」复测。",
+        "记录哪种更贴近表达。关闭后没有把普通对话固定成技术词，选择与页面显示一致。"
+      ],
+      [
+        "C5",
+        "临时词库和文档学习",
+        "在临时词库里建测试项目，用「文档学习」打开下方虚构文档，只选择一个词导入，检查词表，取消固定并删除刚导入的测试词。",
+        "只加所选词，不读取日用项目词库，删除后只影响本次试用。",
+        "doc1"
+      ],
+      [
+        "C6",
+        "基础拼音和无痕",
+        "只记下当前无痕、光标上下文及临时学习开关的状态，开启无痕，在新建空白文档试打，恢复原来的无痕状态。",
+        "仅基础拼音可用，不出现项目私有词或续写。要重新学习时需按页面说明手动开启。"
+      ],
+      [
+        "C7",
+        "退出独立试用并回到日用",
+        "切回其他输入法，正常退出独立试用。重新打开「Echo 回声拼音」，按 Ctrl+1 核对左下角版本并在记事本试打 wojt。",
+        "原有日用项目仍在，独立试用的临时词和训练选择没有带入日用。"
+      ]
+    ]
+  ],
+  [
+    "native",
+    "0.9.2 组件",
+    "组件",
+    "本次日用包沿用 0.9.0，默认跳过本组。仅在另有 0.9.2 测试环境且 Check.cmd 报告 Shared 时记录结果。切勿为验收更改系统注册。",
+    [
+      [
+        "D1",
+        "标点与可见首选",
+        "在新开的记事本空白文档输入 shu。看清首选后马上按英文逗号键，另起一行等候选稳定后再试。",
+        "每次都应上屏当时可见的首选和一个中文逗号，无重复。若没看清首选，请重试或选暂不测。"
+      ],
+      [
+        "D2",
+        "Tab 与可见首选",
+        "在新开的记事本输入 shu，看清首选后按 Tab。另起一行输入 wojt，等分段续写出现后连续按 Tab。",
+        "首段与按键时可见首选一致。后续每次只追加下一段，不重复首词。如未出现分段建议，请选暂不测。"
+      ]
+    ]
+  ]
+];
+const quick=["A16","A1","A2","A3","E5","F1","B1","B3"];
+const kit={
+  "filter": [
+    "Echo-虚构过滤示例.txt",
+    "恢复码：\n「烟云小舟」\n「栖雾港」\n"
+  ],
+  "doc1": [
+    "Echo-样例海港.txt",
+    "这是「栖雾港」。\n欢迎回到「栖雾港」。\n路过「海星桥」。\n"
+  ],
+  "doc2": [
+    "Echo-样例灯塔.txt",
+    "这里是「云帆港」。\n今晚住在「云帆港」。\n请看「白鸥塔」。\n"
+  ],
+  "play": [
+    "Echo-虚构对白.txt",
+    "林夕瑶：等一等，你有没有听见风声？\n沈知远：门先别开。我去看。\n小林：别急嘛，说不定是茶摊还没收。\n（她走到门边，把灯调暗。）\n沈知远：三分钟，再等三分钟。\n林夕瑶：先别急，你看门缝下面呢？\n沈知远：脚步停了。别动。\n"
+  ],
+  "agent1": [
+    "Echo-Agent-1.jsonl",
+    "{\"role\":\"user\",\"content\":\"请把「栖雾港」写进地图。\"}\n{\"role\":\"assistant\",\"content\":\"再标记「暮雪塔」。\"}\n{\"role\":\"user\",\"content\":\"我觉得不错！\"}\n{\"role\":\"user\",\"content\":\"继续吧。\"}\n{\"role\":\"user\",\"content\":\"我觉得还行！\"}\n{\"role\":\"user\",\"content\":\"好呀！\"}\n{\"role\":\"user\",\"content\":\"继续吧。\"}\n{\"role\":\"user\",\"content\":\"再看看「栖雾港」。\"}\n"
+  ],
+  "agent2": [
+    "Echo-Agent-2.jsonl",
+    "{\"role\":\"user\",\"content\":\"请把「云帆港」写进地图。\"}\n{\"role\":\"assistant\",\"content\":\"再标记「暮雪塔」。\"}\n{\"role\":\"user\",\"content\":\"我觉得不错！\"}\n{\"role\":\"user\",\"content\":\"继续吧。\"}\n{\"role\":\"user\",\"content\":\"我觉得还行！\"}\n{\"role\":\"user\",\"content\":\"好呀！\"}\n{\"role\":\"user\",\"content\":\"继续吧。\"}\n{\"role\":\"user\",\"content\":\"再看看「云帆港」。\"}\n"
+  ],
+  "qq": [
+    "Echo-QQ-虚构.jsonl",
+    "{\"sender_id\":\"20002\",\"text\":\"你说的是「暮雪塔」吗？\"}\n{\"sender_id\":\"10001\",\"text\":\"我说的是「青瓦巷」。\"}\n{\"sender_id\":\"10001\",\"text\":\"对，是「青瓦巷」。\"}\n"
+  ]
+};
+
+const $=id=>document.getElementById(id);
+const node=(tag,cls="",value="")=>{
+  const e=document.createElement(tag); if(cls)e.className=cls; e.textContent=value; return e;
+};
+function button(text,cls,onClick){
+  const b=node("button",cls,text); b.type="button"; b.onclick=onClick;return b;
+}
+const labels=["未测","通过","有问题","暂不测"];
+const key="echo-accept-r167", oldKey="echo-accept-1";
+const sections=groups.map(([key,title,mode,guide,rows])=>({key,title,mode,guide,ids:rows.map(r=>r[0])}));
+const byKey=Object.fromEntries(sections.map(g=>[g.key,g]));
+const cases=Object.fromEntries(groups.flatMap(([group,title,mode,guide,rows])=>
+  rows.map(([id,name,how,expected,downloads=""])=>[id,{id,group,mode,name,how,expected,downloads}])
+));
+const ids=Object.keys(cases);
+const main=ids.filter(id=>["试打","日用"].includes(cases[id].mode));
+const extra=ids.filter(id=>cases[id].mode==="选测");
+const native=byKey.native.ids;
+const isNative=id=>cases[id].mode==="组件";
+const gated=id=>isNative(id)&&$("version").value!=="Shared";
+const titleOf=id=>id+" "+cases[id].name;
+const scopeName=mode=>({试打:"新界面试打",日用:"日用版",组件:"仅 0.9.2",选测:"选测"})[mode];
+const groupsMeta={
+ quick:["8 项快测","先打开桌面「Echo 新界面试打」，完成前 6 项。再用「Echo 回声拼音」在空白记事本试最后 2 项。"],
+ all:["完整清单","从上到下依次是临时试打、日用、可选专项和新版组件。每组开头都有入口说明。"],
+ problems:["有问题","集中复查标为「有问题」的项目。修复后可直接改为通过。"]
+};
+const modes={试打:"临时试打",日用:"日用验证",选测:"按需体验",组件:"其他环境"};
+const gateText={
+ "":"当前日用 0.9.0 可直接跳过。只有两个组件都与 0.9.2 测试包匹配时才可评分。",
+ old:"当前环境无法验收 0.9.2，已锁定评分。",Conflict:"注册版本不同或不完整，保留现状并跳过。",Fresh:"尚未注册，请跳过，不必为验收安装。",Unknown:"无法确认版本，请跳过，不要重复注册。",
+ Shared:"核对过的 0.9.2 环境可评分，请新开记事本，避免旧窗口仍在使用旧组件。"
+};
+let states={}, notes={}, old={}, page="quick", opened=new Set(), canSave=true, locked=false;
+const state=id=>states[id]||0;
+const snapshot=include=>({version:"r167",states,notes:include?notes:{},remember:include});
+function decode(value){
+  if(!value||value.version!=="r167"||typeof value.remember!=="boolean")throw Error("不是 r167 验收备份");
+  for(const part of [value.states,value.notes]){
+    if(!part||typeof part!=="object"||Array.isArray(part))throw Error("记录格式不完整");
+    if(Object.keys(part).some(id=>!Object.hasOwn(cases,id)))throw Error("包含本版没有的题号");
+  }
+  if(!Object.values(value.states).every(s=>[1,2,3].includes(s)))throw Error("状态无效");
+  if(!Object.values(value.notes).every(v=>typeof v==="string"&&v.length<=600))throw Error("备注无效或超过 600 字");
+  return value;
+}
+try{
+  const raw=localStorage.getItem(key);
+  if(raw){
+    const record=decode(JSON.parse(raw));
+    states=record.states; notes=record.notes; $("remember").checked=record.remember;
+  }
+}catch{canSave=false;locked=true}
+try{
+  const prev=JSON.parse(localStorage.getItem(oldKey)||"{}");
+  for(const id of ids)if(/^(A([1-9]|1[0-5])|B[1-8]|C[1-3]|D[12])$/.test(id)&&[1,2,3].includes(prev?.[id]))old[id]=prev[id];
+}catch{}
+if(Object.keys(old).length){
+  $("legacy").hidden=false;
+  $("legacyText").textContent=Object.entries(old).map(([id,v])=>titleOf(id)+"　"+labels[v]).join("\n");
+}
+function storageText(){
+  $("remember2").checked=$("remember").checked;
+  $("saved").classList.toggle("warn",!canSave);
+  $("saved").textContent=canSave?($("remember").checked?"状态与备注已保存":"状态保存在本机"):"暂时无法保存，请下载备份";
+  $("storageInfo").textContent=canSave?($("remember").checked?"状态和备注自动保存在此浏览器。":"自动保存状态。备注只留在本页，刷新或关闭前请导出或勾选保存。"):"无法安全保存到浏览器。请在离开前用「反馈汇总 → 本地备份与恢复」下载备份。";
+}
+function persist(){
+  if(!locked){
+    try{localStorage.setItem(key,JSON.stringify(snapshot($("remember").checked)));canSave=true}
+    catch{canSave=false}
+  }
+  storageText();
+}
+function tally(list){
+  const counts=[0,0,0,0];for(const id of list)counts[state(id)]++;
+  return {counts,done:counts[1]+counts[2],size:list.length};
+}
+function statsText(list){
+  const {counts,done,size}=tally(list);
+  return "已测 "+done+" / "+size+"　"+[1,2,3,0].map(i=>labels[i]+" "+counts[i]).join("　");
+}
+function scope(k){
+  return k==="all"?ids:k==="quick"?quick:k==="problems"?ids.filter(id=>state(id)===2):byKey[k].ids;
+}
+const navEls={};
+function navItem(k,title,icon=""){
+  const b=button("","",()=>go(k)), count=node("b");
+  b.dataset.key=k;
+  b.append(node("span","",icon+title),count); $("nav").append(b);
+  const option=new Option(title,k);$("mobile").add(option);
+  navEls[k]={b,count,option,title};
+}
+navItem("quick","8 项快测","▷　");
+navItem("all","完整清单","☷　");
+navItem("problems","有问题","!　 ");
+$("nav").append(node("div","rule"));
+let last="";
+for(const sec of sections){
+  if(sec.mode!==last)$("nav").append(node("h3","",modes[sec.mode]));
+  last=sec.mode;navItem(sec.key,sec.title);
+}
+const shown=()=>Array.from($("list").querySelectorAll("article:not([hidden])"));
+function updateTotals(){
+  for(const [k,{b,count,option,title}] of Object.entries(navEls)){
+    const {done,size}=tally(scope(k));
+    const n=k==="problems"?String(size):done+" / "+size;
+    count.textContent=n;option.textContent=title+"　"+n;
+    b.setAttribute("aria-current",String(k===page&&!$("find").value.trim()));
+  }
+  $("mobile").value=page;
+  const optional=!$("find").value.trim()&&["选测","组件"].includes(byKey[page]?.mode);
+  const total=optional?scope(page):main;
+  const {counts,done,size}=tally(total);
+  $("totalTitle").textContent=optional?byKey[page].title+" · 单独统计":"主线验收";
+  $("numbers").textContent="已测 "+done+" / "+size;
+  $("track").setAttribute("aria-label",$("totalTitle").textContent+"已测");
+  $("track").setAttribute("aria-valuemax",size);$("track").setAttribute("aria-valuenow",done);
+  for(let i=1;i<3;i++)$("track").children[i-1].style.width=(100*counts[i]/size)+"%";
+  $("stats").replaceChildren();
+  for(const i of [1,2,3,0]){
+    const cell=node("span");cell.append(node("i","dot s"+i),labels[i],node("b","",String(counts[i])));$("stats").append(cell);
+  }
+  const count=shown().length;
+  $("visible").textContent=page==="quick"&&count===quick.length&&!$("find").value.trim()?"":count+" 项";
+  $("empty").hidden=!!count;
+  $("empty").querySelector("p").textContent=page==="problems"&&!$("find").value&&!scope(page).length?"当前没有标记为「有问题」的项目。":"没有匹配项，可清空搜索或切换筛选。";
+  const first=shown().find(el=>!state(el.id)&&!gated(el.id));
+  const next=$("next");
+  next.textContent=first?(page==="quick"&&!tally(quick).done&&!$("find").value?"开始快测　→":"下一项未测　→"):"查看反馈汇总";
+  next.onclick=()=>first?jump(first):openReport();
+}
+function jump(card){
+  card.focus({preventScroll:true});card.scrollIntoView({block:"start"});
+}
+function go(k){
+  page=k;$("filter").value="all";$("find").value="";draw();window.scrollTo(0,0);
+}
+function matches(id){
+  const k=$("filter").value;
+  if(k==="all")return true;
+  if(k==="memo")return !!notes[id]?.trim();
+  return state(id)===Number(k);
+}
+function downloadFile(name,content,type="text/plain;charset=utf-8"){
+  const link=node("a");link.download=name;
+  const url=URL.createObjectURL(new Blob([content],{type}));
+  link.href=url;document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),10000);
+}
+function saveVote(id,value){
+  if(gated(id))return;
+  if(value)states[id]=value;else delete states[id];
+  if(value===2)opened.add(id);
+  persist();
+  const card=$(id);
+  const next=shown().slice(shown().indexOf(card)+1).find(e=>!state(e.id)&&!gated(e.id));
+  const leaves=(page==="problems"&&!$("find").value.trim()&&value!==2)||!matches(id);
+  if(leaves){
+    draw();const target=next&&$(next.id);
+    if(target)target.focus();else $("filter").focus();
+    return;
+  }
+  paint(card);
+  updateTotals();
+  if(value===2)card.querySelector("textarea").focus();
+}
+function paint(card){
+  const id=card.id;card.dataset.state=String(state(id));
+  for(const b of card.querySelectorAll("[data-v]")){
+    const selected=Number(b.dataset.v)===state(id);
+    b.setAttribute("aria-pressed",String(selected));b.disabled=gated(id);
+  }
+  const toggle=card.querySelector(".memo");
+  toggle.textContent=opened.has(id)?"收起备注":notes[id]?"查看备注":"＋ 备注";
+  toggle.setAttribute("aria-expanded",String(opened.has(id)));
+  card.querySelector(".notes").hidden=!opened.has(id);
+}
+function renderCard(id){
+  const c=cases[id], card=node("article");
+  card.id=id;card.tabIndex=-1;card.setAttribute("aria-labelledby","title-"+id);
+  const heading=node("div","between"),name=node("div","flex"),h=node("h3","",c.name);
+  h.id="title-"+id;name.append(node("span","badge",id),h);heading.append(name);
+  const route=c.group==="solo"?"独立试用":id==="A8"||id==="I1"||id==="I2"?"试打 · 本机 9B":scopeName(c.mode);
+  heading.append(node("span","scope "+(c.mode==="日用"?"live":c.mode==="试打"?"":"optional"),route));
+  card.append(heading);
+  function step(label,text,cls=""){
+    const div=node("div","step "+cls);div.append(node("b","",label),node("p","",text));card.append(div);
+  }
+  step("操作",c.how);
+  if(c.downloads){
+    const box=node("div","files");
+    for(const k of c.downloads.split(" ")){
+      const [file,body]=kit[k],a=node("a","","↓ "+file);
+      a.href="data:text/plain;charset=utf-8,"+encodeURIComponent(body);a.download=file;box.append(a);
+    }
+    card.append(box);
+  }
+  step("预期",c.expected,"expect");
+  if(old[id])card.append(node("p","legacy","旧版记录　"+labels[old[id]]+"（仅供参考）"));
+  const line=node("div","between actions"),buttons=node("div","choices");
+  buttons.setAttribute("role","group");buttons.setAttribute("aria-label",titleOf(id));
+  for(const i of [1,2,3,0]){
+    const b=button(["未测","✓ 通过","! 有问题","暂不测"][i],"",()=>saveVote(id,i));
+    b.dataset.v=String(i);b.setAttribute("aria-label",id+" "+labels[i]);buttons.append(b);
+  }
+  const box=node("div","notes"),field=node("textarea");
+  field.id="note-"+id;field.rows=2;field.maxLength=600;
+  field.setAttribute("aria-label",id+" 备注");field.value=notes[id]||"";
+  field.placeholder="在哪个程序、按了什么、实际出现什么？只记现象，不填私密内容。";
+  const warning=node("small","", $("remember").checked?"备注保存在此浏览器。":"备注只留在本页。需要保留时，用右上角「反馈汇总」导出，或勾选「保存备注」。");
+  field.oninput=()=>{
+    if(field.value)notes[id]=field.value;else delete notes[id];
+    if($("remember").checked)persist();
+    if($("filter").value==="memo"&&!field.value.trim())field.onblur=()=>{if(!field.value.trim())draw()};
+  };
+  const toggle=button("","ghost memo",()=>{
+    if(opened.has(id))opened.delete(id);else opened.add(id);
+    paint(card);if(opened.has(id))field.focus();
+  });
+  toggle.setAttribute("aria-controls",field.id);
+  line.append(buttons,toggle);box.append(field,warning);
+  card.append(line,box);paint(card);return card;
+}
+
+function draw(){
+  const q=$("find").value.trim().toLowerCase(),k=q?"all":page;
+  const sec=byKey[k];
+  $("heading").textContent=q?"搜索结果":sec?.title||groupsMeta[k][0];
+  $("intro").textContent=q?"搜索全部分组。清空关键词后返回之前的分组。":sec?.guide||groupsMeta[k][1];
+  const pool=scope(k).filter(id=>{
+    if(!matches(id))return false;
+    const c=cases[id];
+    return !q||[id,c.name,c.expected,c.how,byKey[c.group].title].join(" ").toLowerCase().includes(q);
+  });
+  $("component").hidden=k!=="native"&&!pool.some(isNative);
+  $("guidance").textContent=gateText[$("version").value];
+  const frag=document.createDocumentFragment();
+  let prev="";
+  for(const id of pool){
+    const c=cases[id],g=byKey[c.group];
+    if((k==="all"||k==="problems")&&prev!==g.key){
+      const block=node("div","heading");
+      block.append(node("h2","",g.title),node("p","fine",g.guide));
+      frag.append(block);prev=g.key;
+    }
+    if(k==="quick"&&id==="B1")frag.append(node("p","panel handover","接下来在日用版验证。关闭临时试打，启动「Echo 回声拼音」，在记事本按 Win + 空格切到 Echo。"));
+    frag.append(renderCard(id));
+  }
+  $("list").replaceChildren(frag);
+  const next=k==="quick"?sections[0]:sec?sections[sections.indexOf(sec)+1]:null;
+  $("nextGroup").textContent=next?"下一组 · "+next.title+"　→":"查看反馈汇总";
+  $("nextGroup").onclick=()=>next?go(next.key):openReport();
+  updateTotals();
+}
+function reportText(){
+  const include=$("withNotes").checked, problemsOnly=$("issues").checked;
+  const out=["Echo 回声拼音 · r167 功能验收",
+    "主线　"+statsText(main),"选测　"+statsText(extra),
+    "0.9.2 单独记录　"+statsText(native)+"　当前核对 "+$("version").selectedOptions[0].textContent,
+    "快测项目已计入主线。暂不测未计入已测。"];
+  const issues=ids.filter(id=>state(id)===2);
+  out.push("","优先复查（"+issues.length+"）");
+  function row(id){
+    out.push(id+"　"+cases[id].name+"　"+labels[state(id)]);
+    if(include&&notes[id]?.trim())out.push("  备注　"+notes[id].trim().replaceAll("\n","\n  "));
+  }
+  if(issues.length)issues.forEach(row);else out.push("暂未标记问题");
+  for(const sec of sections){
+    const keep=sec.ids.filter(id=>state(id)!==2&&(!problemsOnly||(include&&notes[id]?.trim())));
+    if(!keep.length)continue;
+    out.push("",sec.title+" · "+sec.mode);
+    keep.forEach(row);
+  }
+  $("reportText").value=out.join("\n");
+  $("message").textContent="";
+}
+function openReport(){
+  reportText();$("dialog").showModal();$("dialog").scrollTop=0;
+}
+$("report").onclick=openReport;
+$("close").onclick=()=>$("dialog").close();
+$("issues").onchange=$("withNotes").onchange=reportText;
+$("copy").onclick=async()=>{
+  const t=$("reportText");
+  t.focus();t.select();
+  try{
+    await navigator.clipboard.writeText(t.value);
+    $("message").textContent="已复制。分享前请检查备注中是否有个人内容。";
+  }catch{
+    let ok=false;try{ok=document.execCommand("copy")}catch{}
+    $("message").textContent=ok?"已复制到剪贴板。":"文本已选中，请按 Ctrl+C 复制。";
+  }
+};
+$("download").onclick=()=>downloadFile("Echo-r167-验收反馈.txt","\uFEFF"+$("reportText").value);
+$("backup").onclick=()=>downloadFile("Echo-r167-验收备份.json",JSON.stringify(snapshot(true),null,2),"application/json");
+function importRecord(raw){
+  const rec=decode(JSON.parse(raw));
+  if(!confirm("将用备份替换本轮记录（"+Object.keys(rec.states).length+" 项状态、"+Object.keys(rec.notes).length+" 条备注）。旧版记录保留。确定恢复？"))return;
+  states=rec.states;notes=rec.notes;opened.clear();$("version").value="";
+  persist();draw();reportText();
+  $("message").textContent=$("remember").checked?"已恢复备份。":"已恢复备份，备注只留在本页。";
+}
+$("restore").onclick=()=>$("upload").click();
+$("upload").onchange=async function(){
+  const f=this.files[0];if(!f)return;
+  try{
+    if(f.size>512*1024)throw Error("太大");
+    importRecord(await f.text());
+  }catch{$("message").textContent="无法恢复。请选择此版导出的完整 JSON 备份，大小不超过 512 KB。"}
+  finally{this.value=""}
+};
+$("reset").onclick=()=>{
+  if(!confirm("清空 r167 的所有评分和备注？此操作不能撤销，不影响旧版记录或输入法。"))return;
+  states={};notes={};opened.clear();$("version").value="";$("remember").checked=false;
+  locked=false;persist();go("quick");
+};
+$("remember").onchange=()=>{persist();draw()};
+$("remember2").onchange=()=>{$("remember").checked=$("remember2").checked;persist();draw()};
+$("mobile").onchange=e=>go(e.target.value);
+$("top").onclick=()=>window.scrollTo(0,0);
+$("filter").onchange=$("version").onchange=draw;
+$("find").oninput=draw;
+$("clearFilter").onclick=()=>go("all");
+storageText();draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+# A 为在这一句里意思接近的说法。P 为不同意图都说得通的句子。匹配仍要符合具体按键。
+run A01 接下来请各组 制定/zhi.ding 本季度的实施细则 ~制订/zhi.ding
+run A02 除了这份样本 其他/qi.ta 的都先封存 ~其它/qi.ta
+run A03 旺季的房间最好提前 预订/yu.ding - ~预定/yu.ding
+run A04 你是村里 唯一/wei.yi 知道真相的人 ~惟一/wei.yi
+run A05 跟旧版相比这一步要 花费/hua.fei 更多精力 ~耗费/hao.fei
+run A06 网络一抖游戏就直接 掉线/diao.xian 了 ~断线/duan.xian
+run A07 拜托你收到后 尽快/jin.kuai 处理 ~即刻/ji.ke
+run A08 这个细节让人忍不住去 想象/xiang.xiang 多年后的生活 ~想像/xiang.xiang
+run A09 两地的饮食文化有许多 共同/gong.tong 之处 ~共通/gong.tong
+run A10 您的来信我会在明天 回复/hui.fu - ~回覆/hui.fu
+run A11 看到这番景象他不由得 感慨/gan.kai 了一句 ~感喟/gan.kui
+run A12 从镇上走到村里 约莫/yue.mo 要半个钟头 ~约摸/yue.mo
+run P01 我替大家在民宿订了 三间/san.jian 房 ?四间/si.jian
+run P02 桌上还放着半杯 红茶/hong.cha - ?花茶/hua.cha
+run P03 你从食堂回来帮我带一碗 米粉/mi.fen - ?米饭/mi.fan
+run A13 你帮我从书架上拿本 词典/ci.dian 下来 ~辞典/ci.dian
+run P05 小卖部刚刚进了一批 饼干/bing.gan - ?冰棍/bing.gun
+run P06 刚才来找你的是我 表姐/biao.jie - ?表舅/biao.jiu
+run P07 这个小木箱里一共藏着 三枚/san.mei 银币 ?四枚/si.mei
+run P08 她给女儿准备了一条 丝巾/si.jin - ?纱巾/sha.jin
+run P09 请给这个角色配一把 长剑/chang.jian - ?长戟/chang.ji
+run P10 请帮我把纸箱搬到 三楼/san.lou - ?四楼/si.lou
+run P11 老板再给我们来一盘 花生/hua.sheng - ?海参/hai.shen
+run P12 有人看见他最后一次出现在 村口/cun.kou - ?仓库/cang.ku

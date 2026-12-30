@@ -1,0 +1,61 @@
+# 合成日常口语。列为集合、语境组、上文、词/逐字拼音、下文。~ 表示近义表述，? 表示另一种合理意图。
+run D001 忙完记得给我 回消息/hui.xiao.xi - ~回信息/hui.xin.xi
+run D002 大夫说我这几天得多 喝水/he.shui -
+run D003 麻烦帮我订一张靠窗的 车票/che.piao -
+run D004 我到小区了你帮我开下 单元门/dan.yuan.men -
+run D005 别喊了小家伙好不容易才 睡着/shui.zhao -
+run D006 这锅汤有点淡你再撒点 盐巴/yan.ba -
+run D007 要不咱们改天再 约吧/yue.ba -
+run D008 你听我说完再 下结论/xia.jie.lun -
+run D009 小票别丢我还要开 发票/fa.piao -
+run D010 他们家手擀的面特别有 嚼劲/jiao.jin -
+run D011 这顿饭就当我给你 接风/jie.feng -
+run D012 入住前先去前台办一下 手续/shou.xu -
+run D013 我还在排队买 早点/zao.dian 呢
+run D014 你们周末有没有 空闲/kong.xian -
+run D015 临走才发现找不到登机牌和 护照/hu.zhao 了
+run D016 老板麻烦打包两份 炒饭/chao.fan -
+run D017 这条裤子的裤脚有点 太长/tai.chang 了
+run D018 我在渡口等最后一班 轮渡/lun.du -
+run D019 洗完手别忘了关 水龙头/shui.long.tou -
+run D020 这张沙发坐着挺 软和/ruan.huo 的
+run D021 把小票和保修卡放进 抽屉/chou.ti 里
+run D022 你发的那条语音我没 听清/ting.qing -
+run D023 这趟车中间要换乘 几次/ji.ci -
+run D024 到了餐厅才发现没有提前 订座/ding.zuo - ~定座/ding.zuo
+run D025 她说请假大概还需要 三天/san.tian - ?四天/si.tian
+run D026 你想要大杯还是 中杯/zhong.bei -
+run D027 我去阳台收一下刚晒的 被子/bei.zi -
+run D028 这条街一直走到第二个 红绿灯/hong.lv.deng 再拐
+run D029 你能帮我把购物车里的东西 清空/qing.kong 吗
+run D030 错过末班车只好打 出租车/chu.zu.che 了
+run D031 这孩子才三岁就会背 唐诗/tang.shi -
+run D032 别等我了你们先 点菜/dian.cai - ~点餐/dian.can
+run D033 空调遥控器是不是又没电了换节 电池吧/dian.chi.ba -
+run D034 这双雨靴的鞋底还挺 防滑/fang.hua 的
+run D035 晚上我去机场接你把落地的 时刻/shi.ke 发我
+run D036 你这身打扮挺有 节日/jie.ri 气氛
+run D037 能不能麻烦你把门开条 缝隙/feng.xi 透透气
+run D038 这两天出去玩带个 充电宝/chong.dian.bao 比较方便
+run D039 我已经在小程序上取了 号码/hao.ma -
+run D040 票都卖完了咱们只能等 下一场/xia.yi.chang -
+run D041 楼下新开了家店专卖 烤鸭/kao.ya -
+run D042 请把这床被套送去 干洗/gan.xi -
+run D043 刚搬家还没来得及装 宽带/kuan.dai -
+run D044 你上次说的那家店在哪个 路口/lu.kou -
+run D045 冰箱里还有半个没吃完的 西瓜/xi.gua -
+run D046 能不能顺路带两盒 酸奶/suan.nai 回来
+run D047 我把两张票都存在微信 收藏/shou.cang 里了
+run D048 咱们提前十分钟在地铁站 碰头/peng.tou 吧
+run D049 地上刚拖过走路当心 滑倒/hua.dao -
+run D050 我这边只收到了一个空的 信封/xin.feng -
+run D051 你等我把这半页书 看完/kan.wan 再走
+run D052 这次我来结账下回换你 请客/qing.ke -
+run D053 小朋友过马路一定要走 斑马线/ban.ma.xian -
+run D054 这点小事你别放在 心上/xin.shang -
+run D055 在车里坐了好几个小时腰都 酸了/suan.le -
+run D056 我出来的时候随手拿了个 水杯/shui.bei - ?书包/shu.bao
+run D057 这杯奶茶要少冰还是 去冰/qu.bing -
+run D058 退房的时候房卡要交回 前台/qian.tai -
+run D059 今天又多走了将近 三千/san.qian 步 ?四千/si.qian
+run D060 快到站了把耳机 摘下来/zhai.xia.lai 吧
