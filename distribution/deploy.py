@@ -59,6 +59,7 @@ def check(base, mark=MARK):
     subprocess.run(
         [base / "runtime/python.exe", "-I", "-B", "-X", "utf8", *args],
         cwd=base,
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
         check=True,
     )
 

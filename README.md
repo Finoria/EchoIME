@@ -2,13 +2,15 @@
 
 为 Windows 写的本地 AI 拼音输入法。选词时看上下文，记名字时区分项目，续写时由你决定接到哪里。
 
-**Windows x64 · 源码预览 · GPL-3.0-only**　[上手指南](GETTING_STARTED.md) · [按钮与页面指南（下载后用浏览器打开）](button-guide.html) · [隐私说明](PRIVACY.md) · [使用手册](MANUAL.md) · [第三方依赖](DEPENDENCIES.md)
+**Windows x64 · 公开测试版 · GPL-3.0-only**　[上手指南](GETTING_STARTED.md) · [按钮与页面指南（下载后用浏览器打开）](button-guide.html) · [隐私说明](PRIVACY.md) · [使用手册](MANUAL.md) · [第三方依赖](DEPENDENCIES.md)
 
 ## 从哪里开始
 
-第一次体验推荐用独立试打。按[上手指南](GETTING_STARTED.md)准备 Python 和水杉权重，构建字词索引后运行 `Solo.cmd`。只在窗口里试打就能体验选词和连续 Tab，无需注册系统组件。已有言泉环境可以运行 `Preview.cmd` 体验双模型控制中心。
+**[下载 Windows 10 / 11 x64 离线安装程序](https://github.com/Finoria/EchoIME/releases/download/r168-beta.1/EchoIME-r168-beta.1-Windows-x64-Setup.exe)**　[版本说明与 SHA-256](https://github.com/Finoria/EchoIME/releases/tag/r168-beta.1)
 
-当前提供 **r168 源码**，包含 r167 控制中心和切回输入框后偶发丢首字母的修复。仓库不提供预编译安装包、第三方词库或模型。系统输入组件仍在测试，首次使用请先看[构建与测试说明](BUILD.md)。
+双击安装，打开桌面上的「Echo 回声拼音（独立版）」，点「打开试打」。输入 `wojt` 再按空格，试试「我今天」。在其他软件里使用时，按提示注册组件并启动输入，再按 Win + 空格切换。每次启动默认无痕，开启续写需手动退出无痕。
+
+首个安装包是 **r168 Beta 1 独立版**，内置水杉 8M、拼音词库和运行环境，无需另装 Python 或言泉。安装包未签名，Windows 可能提示未知发布者。双模型控制中心、自动识别会话和角色创作工具需要另行[从源码准备](GETTING_STARTED.md)。两个版本都包含切回输入框后偶发丢首字母的修复。
 
 ## 试试同一串拼音
 

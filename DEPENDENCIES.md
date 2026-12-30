@@ -10,4 +10,4 @@
 | [雾凇拼音固定快照](https://github.com/iDvel/rime-ice/tree/a324536f15d62f0f46315c4ee93f58d01d294342/cn_dicts) | 独立版转换 8105.dict.yaml 和 base.dict.yaml 生成 SQLite 索引 | 项目记录为 GPL-3.0。原表含不同来源，须复核文件头、来源、转换说明及索引分发条件 |
 | Python、Tcl/Tk、VC 运行库、ONNX Runtime 等 | 本机测试包运行环境 | 逐包核对版本、运行库分发条件、附带许可证和第三方声明，见[测试包清单](distribution/THIRD_PARTY.md) |
 
-可选的 Ollama 与 Qwen 由用户另行准备，当前测试包不含两者。模型、词库、运行库与 Echo 源码分开清点。本次源码预览未附带 Windows 可执行文件、DLL、模型或词库。构建安装包前请单独复核相关材料。
+公开 Release 的独立版包含水杉权重及元数据、字词索引与原表、Python 运行环境和 Echo 系统输入组件。[安装包清单与来源](distribution/RELEASE.txt)和[打包流程](distribution/RELEASE.md)列出了具体内容。Git 源码树不含二进制程序或权重。独立版不包含言泉、Ollama 或 Qwen。

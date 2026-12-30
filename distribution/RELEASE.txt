@@ -1,0 +1,26 @@
+Echo 回声拼音   /   Windows x64 独立版   /   r168 Beta 1
+
+第一次打开
+从桌面或开始菜单打开「Echo 回声拼音（独立版）」。点「打开试打」，输入 wojt 再按空格，预期得到「我今天」。有续写时按 Tab 逐段接受。试打窗口的记忆关闭后清空。
+
+在其他软件里用
+1. 先切到其他输入法，正常退出已运行的 Echo。首次点「注册组件」，核对 Windows 管理员提示。已有匹配组件时无需重复注册。遇到版本冲突请保留旧版，仍可在窗口内试打。
+2. 点「启动输入」，建议先用临时词库。按 Win + 空格选择「Echo 回声拼音」。输入时用数字选词、左右翻页。每次登录 Windows 后需要自己启动输入服务。
+3. 每次启动默认无痕，不查找旧版设置，不继承软件排除规则。要启用续写，请在试用窗口取消勾选「无痕」。退出前切换到其他输入法，再退出试用窗口。关闭启动页不会结束输入服务。
+4. 手选本地保存时，词条和拼音会以明文保存在 %LOCALAPPDATA%\EchoIME\SoloTrial\projects.db，与其他独立试用入口共用。训练样本只存在内存。手动保存的个人排序模型由当前 Windows 账户保护。请勿在敏感输入框内测试学习和续写。
+
+卸载
+在 Windows 设置的应用列表搜索「Echo 回声拼音」，点击卸载。先切换输入法并关闭 Echo 各窗口。如果本版首次注册过系统组件，卸载时可选择同时移除，需要管理员确认。其他版本仍在用时请保留。卸载保留词库。正在使用的 DLL 可能留在 Program Files 中。请勿手动删除共享组件。
+
+版本与来源
+这是未签名的公开测试版。未覆盖所有 Windows 版本与输入框。反馈时请用虚构例句，不要附上真实聊天、个人词库或日志。
+Echo IME contributors，GPL-3.0-only，见 LICENSE。对应源代码和构建方法
+https://github.com/Finoria/EchoIME/tree/r168-beta.1
+https://github.com/Finoria/EchoIME/blob/r168-beta.1/distribution/RELEASE.md
+
+字音和词表使用雾凇拼音 iDvel/rime-ice，提交 a324536f15d62f0f46315c4ee93f58d01d294342。原表、贡献者与来源注释保留在 dictionary/source，见 Rime-Ice-LICENSE.txt 和 Sources.txt。Echo 使用 lab/build_solo.py 筛选字词、转换频率、建立全拼与简拼索引，另生成读音表。未修改随附原表。
+水杉 chinese-ime-lm rerank-v2 6x256 模型及词表保留原署名，见 NOTICE-water.txt、Apache-2.0.txt 和模型元数据。
+CPython 3.12.15 取自 python-build-standalone 20261013，保留运行所需子集，不含开发工具及测试目录。见 runtime/LICENSE.txt、runtime/tcl/tk8.6/license.terms 和 licenses 目录。包含 Tcl/Tk、SQLite、OpenSSL 3.5（Copyright The OpenSSL Project Authors）、libffi、Expat、zlib、liblzma 和 bzip2。
+依赖版本见 requirements-dual.txt。NumPy、flatbuffers、packaging、protobuf 的许可见 runtime/Lib/site-packages 内对应的 dist-info 目录，ONNX Runtime 见 onnxruntime/LICENSE 与 ThirdPartyNotices.txt。
+Microsoft Visual C++ 运行库由 Microsoft Corporation 提供，按原条款分发，见 runtime/LICENSE.txt 和 https://learn.microsoft.com/visualstudio/releases/2026/redistribution 。安装器使用 NSIS，见 licenses/nsis.txt。
+本版不含言泉、Ollama、Qwen 或双模型控制中心。

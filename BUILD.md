@@ -1,6 +1,6 @@
 # 从源码构建与测试
 
-这是 Windows x64 的开发预览。先按[上手指南](GETTING_STARTED.md)创建仓库内的 Python 3.12 环境并准备水杉 8M。只用独立试打时，无需 MSVC、言泉或管理员权限。
+要生成公开的 Windows x64 安装程序，请参阅[独立版打包与验证](distribution/RELEASE.md)。下文介绍开发环境。先按[上手指南](GETTING_STARTED.md)创建仓库内的 Python 3.12 环境并准备水杉 8M。只用独立试打时，无需 MSVC、言泉或管理员权限。
 
 ## 在窗口里试打
 
@@ -27,7 +27,7 @@ if ($LASTEXITCODE -eq 0) { & $py -E -s -B -X utf8 -m lab.solo }
 
 - `native/tip.cpp` 是开发分支的输入组件，含候选展示与选词实验。可用 `./native/build.ps1 -SoloFromSource` 生成隔离构建。
 - `native/base_090` 保留 Echo 0.9.0 的源码基线。构建参数 `-FocusFix` 从该目录生成 0.9.0.1，复用开发分支的光标检查。修复前后差异见生成的 `native/diagnostics/focus/src/changes.diff`。这条路径无需访问旧 Git 仓库。
-- 此仓库只发布源代码、图标、文档和测试材料。安装和更新脚本校验已知二进制指纹，只适用于相匹配的受测环境。请勿移除校验或把不同版本的组件混用。上述隔离测试不修改系统注册。
+- 安装和更新脚本校验已知二进制指纹，只适用于相匹配的受测环境。请勿移除校验或把不同版本的组件混用。上述隔离测试不修改系统注册。
 
 ## 已知边界
 

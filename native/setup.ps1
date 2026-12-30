@@ -1,11 +1,21 @@
 param([ValidateSet('Install','Remove','Probe')][string]$Action='Install',[switch]$Elevated,[switch]$FreshOnly)
 $ErrorActionPreference='Stop'
+$soloRelease=$false
 if(-not [Environment]::Is64BitProcess){throw 'Run with 64-bit PowerShell.'}
 $root=Join-Path ([Environment]::GetFolderPath('ProgramFiles')) 'EchoIME'
 $version=Join-Path $root '0.9.0'
 $hashes=@{
     x64='D092DDA73194715ACE9D2A1D68F13F133A82B650096A70E25A6F8124310E39CC'
     x86='DFBD7E298A855856535C9C494C050222A6A85387C5C2FC455537D982502BE20E'
+}
+if($soloRelease){
+    $version=Join-Path $root '0.9.0.1'
+    $hashes=@{
+        x64='2C995F5590AB889120D660AE7531F08D5D33E92AF5DF00AF7423EF636CE24FB9'
+        x86='EA375CCCC858F6FDC9110FD78A140A196E81BAA7A834E09AAB6FFEAA0F97EFE4'
+    }
+    $marker=Join-Path $version 'Solo-r168.marker'
+    $FreshOnly=$Action -ne 'Remove'
 }
 $v081=@{
     x64='717DF05669490D976D1323615778F014A89C68151BFC0074AFE243A3E204F144'
@@ -122,8 +132,18 @@ function Get-EchoRegistrationState {
         }finally{if($key){$key.Dispose()};$hive.Dispose()}
     }
     if($machine -and $count -eq 2){return 'Shared'}
-    if($anyTip -or $count -or (Test-Path -LiteralPath $version)){return 'Conflict'}
+    if($anyTip -or $count){return 'Conflict'}
+    if(Test-Path -LiteralPath $version){
+        if(!$soloRelease -or !(Test-Path -LiteralPath $marker)){return 'Conflict'}
+        foreach($arch in 'x86','x64'){
+            $existing="$version\$arch\EchoTIP.dll"
+            if(Test-Path -LiteralPath $existing){Assert-EchoDll $existing $arch}
+        }
+    }
     return 'Fresh'
+}
+if($soloRelease -and $Action -eq 'Remove'){
+    if((Get-EchoRegistrationState) -ne 'Shared' -or !(Test-Path -LiteralPath $marker) -or [IO.File]::ReadAllText($marker) -cne 'EchoIME-Solo-r168'){throw 'Retaining shared Echo components.'}
 }
 if($Action -eq 'Probe' -or $FreshOnly){
     if($Action -eq 'Remove'){throw 'Shared removal is not supported by Solo.'}
@@ -162,6 +182,10 @@ foreach($p in @($root,$version,"$version\x86","$version\x64","$version\x86\EchoT
 }
 try {
     if($Action -eq 'Install'){
+        if($soloRelease -and !(Test-Path -LiteralPath $marker)){
+            $null=New-Item -ItemType Directory -Path $version -Force
+            [IO.File]::WriteAllText($marker,'EchoIME-Solo-r168',[Text.Encoding]::ASCII)
+        }
         foreach($arch in 'x86','x64'){
             $target="$version\$arch\EchoTIP.dll"
             $null=New-Item -ItemType Directory -Path "$version\$arch" -Force
